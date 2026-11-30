@@ -1,108 +1,131 @@
 {
-  "siteName": "兴睿英语",
-  "siteTagline": "嘉祥英语家教 · 线上 / 线下一对一",
+  "brand": {
+    "nameCn": "兴睿英语",
+    "nameEn": "JOY JIA ENGLISH",
+    "mark": "JJ",
+    "tagline": "English, elevated."
+  },
   "contactEmail": "YOUR_EMAIL@example.com",
   "hero": {
-    "badge": "嘉祥本地 · 英语家教",
-    "title": "让英语学习，变成一件有把握的事",
-    "subtitle": "从小学到高中，一对一针对性辅导。线上、线下都能上，帮你把基础打牢、把成绩提上去。",
-    "primaryCta": "免费咨询课程",
-    "secondaryCta": "了解教学安排",
-    "stat1Value": "3",
-    "stat1Label": "阶段全覆盖",
-    "stat2Value": "1对1",
-    "stat2Label": "专属辅导",
-    "stat3Value": "线上+线下",
-    "stat3Label": "灵活上课"
+    "eyebrow": "嘉祥 · 一对一英语辅导",
+    "titleLine1": "Speak with",
+    "titleLine2": "confidence.",
+    "subtitle": "从小学到高中，线上一对一与线下上门两种授课方式。不止提分，更让你真正敢开口、会用英语。",
+    "primaryCta": "预约一次沟通",
+    "secondaryCta": "认识老师",
+    "meta1Value": "1:1",
+    "meta1Label": "专属定制",
+    "meta2Value": "6",
+    "meta2Label": "位授课老师",
+    "meta3Value": "2",
+    "meta3Label": "种上课方式"
   },
-  "about": {
-    "eyebrow": "ABOUT ME",
-    "title": "你好，我是贾兴睿",
-    "paragraphs": [
-      "我就读于滨州职业学院，英语通过大学英语四级、六级考试，曾参加外研社演讲比赛。比起一张证书，我更在意的是能不能真正帮学生把英语学好。",
-      "我擅长把复杂的知识点讲简单，先弄清楚学生卡在哪一步，再有针对性地补。不管是要打基础、赶进度，还是准备考试，我都会按照你的节奏来安排课程。"
-    ],
-    "badges": [
-      "大学英语四六级",
-      "外研社演讲比赛",
-      "一对一针对性辅导",
-      "耐心细致"
-    ]
-  },
-  "coursesTitle": "课程安排",
-  "coursesSubtitle": "三种上课方式，按需选择，随时调整",
-  "courses": [
+  "modesTitle": "选择你的上课方式",
+  "modesSubtitle": "两种方式，同样的专注。按你的节奏和场景自由选择，也可以随时切换。",
+  "modes": [
     {
       "icon": "laptop",
-      "tag": "线上课程 · 国内教师",
-      "title": "国内教师一对一线辅导",
-      "desc": "由我本人授课，结合国内教材与考试要求，讲解语法、词汇、阅读和应试技巧，适合打基础和提分。",
-      "points": [
-        "紧扣校内教材与考试",
-        "语法 / 词汇 / 阅读专项",
-        "课后可回放复习"
-      ]
+      "num": "01",
+      "title": "线上授课",
+      "desc": "打破距离限制， anywhere, anytime。屏幕那头是专注的老师，屏幕这头是你最熟悉的环境。课程可回放，随时温习。",
+      "tags": ["一对一视频", "课程可回放", "国内 / 外教可选", "时间灵活"]
     },
     {
-      "icon": "globe",
-      "tag": "线上课程 · 国外教师",
-      "title": "外教口语陪练",
-      "desc": "由我的同学担任外教，带你开口说、练语感、纠正发音，把学过的知识真正用起来。",
-      "points": [
-        "地道发音与语感",
-        "日常对话场景练习",
-        "轻松开口不紧张"
-      ]
-    },
-    {
-      "icon": "home",
-      "tag": "线下课程",
-      "title": "上门家教面对面",
-      "desc": "在嘉祥县范围内提供面对面上门辅导，当面讲解、当场答疑，学习状态看得见。",
-      "points": [
-        "面对面讲解更直观",
-        "当场答疑效率高",
-        "嘉祥县范围内可上门"
-      ]
+      "icon": "pin",
+      "num": "02",
+      "title": "线下上门",
+      "desc": "面对面讲解，当场答疑，学习状态看得见。在嘉祥县及周边提供上门辅导，把课堂搬到你的家里。",
+      "tags": ["面对面", "当场答疑", "嘉祥县上门", "专注高效"]
     }
   ],
-  "whyTitle": "为什么选择我",
-  "whySubtitle": "不只是讲题，更想帮你建立学英语的信心",
-  "why": [
+  "facultyTitle": "选择你的老师",
+  "facultySubtitle": "六位老师，六种风格。把鼠标移到照片上，认识每一位。",
+  "facultyHint": "悬停查看老师介绍",
+  "teachers": [
     {
-      "icon": "target",
-      "title": "针对性强",
-      "desc": "先找到薄弱点，再制定学习计划，不做无效刷题。"
+      "badge": "主讲 · 国内教师",
+      "name": "Joy Jia",
+      "nameCn": "贾兴睿",
+      "role": "Founding Tutor",
+      "photo": "",
+      "detail": "英语四六级、外研社演讲比赛经历。擅长把复杂的知识点讲简单，先找到卡点再有针对性地补。",
+      "tags": ["中高考", "语法词汇", "应试提分"]
     },
     {
-      "icon": "chart",
-      "title": "经验扎实",
-      "desc": "英语四六级、外研社演讲比赛经历，功底看得见。"
+      "badge": "外教 · 口语",
+      "name": "Emma",
+      "nameCn": "外教老师",
+      "role": "Oral English",
+      "photo": "",
+      "detail": "地道发音与日常语感，带你开口说、把学过的知识真正用起来。轻松的对话场景，不再害怕张嘴。",
+      "tags": ["口语陪练", "发音纠正", "场景对话"]
     },
     {
-      "icon": "calendar",
-      "title": "时间灵活",
-      "desc": "线上线下结合，时间地点可以协商，方便坚持。"
+      "badge": "国内教师",
+      "name": "Lin",
+      "nameCn": "阅读专项",
+      "role": "Reading",
+      "photo": "",
+      "detail": "专注阅读理解与长难句拆解，帮你建立解题逻辑，从看懂到做对。",
+      "tags": ["阅读理解", "长难句", "解题技巧"]
     },
     {
-      "icon": "heart",
-      "title": "耐心负责",
-      "desc": "把每个学生当作朋友，愿意花时间把问题讲透。"
+      "badge": "国内教师",
+      "name": "Chen",
+      "nameCn": "语法专项",
+      "role": "Grammar",
+      "photo": "",
+      "detail": "把零散的语法点串成体系，用最讲得通的方式解释每一个规则。",
+      "tags": ["语法体系", "基础巩固", "错题梳理"]
+    },
+    {
+      "badge": "外教 · 听说",
+      "name": "Daniel",
+      "nameCn": "外教老师",
+      "role": "Listening & Speaking",
+      "photo": "",
+      "detail": "沉浸式听说训练，从听懂到表达，帮你建立英语思维。",
+      "tags": ["听力", "口语表达", "英语思维"]
+    },
+    {
+      "badge": "国内教师",
+      "name": "Wang",
+      "nameCn": "启蒙基础",
+      "role": "Foundation",
+      "photo": "",
+      "detail": "耐心细致，专攻低龄启蒙与基础夯实，让英语学习从一开始就走对路。",
+      "tags": ["小学启蒙", "兴趣培养", "基础夯实"]
     }
   ],
-  "areaTitle": "服务范围",
-  "areaText": "线上一对一不限地点，随时可约；线下面对面辅导覆盖嘉祥县及周边，具体地点可提前沟通。无论你在哪个阶段，都欢迎先来聊聊你的学习情况。",
+  "statement": {
+    "eyebrow": "What I believe",
+    "bigLine1": "英语不是背出来的，",
+    "bigLine2": "是<em>用</em>出来的。",
+    "bigLine3": "我做的，是帮你找到<em>开口</em>的勇气。",
+    "stats": [
+      { "value": "1:1", "label": "专属定制" },
+      { "value": "6", "label": "授课老师" },
+      { "value": "2", "label": "上课方式" },
+      { "value": "∞", "label": "耐心与认真" }
+    ]
+  },
+  "coursesTitle": "课程内容",
+  "courses": [
+    { "num": "01", "title": "基础巩固", "desc": "词汇、语法、句型系统梳理，把地基打牢。" },
+    { "num": "02", "title": "应试提分", "desc": "紧扣校内教材与考试要求，阅读、写作专项突破。" },
+    { "num": "03", "title": "口语表达", "desc": "外教陪练，从不敢开口到自然表达。" },
+    { "num": "04", "title": "启蒙入门", "desc": "小学阶段兴趣培养，让英语成为习惯。" }
+  ],
   "contact": {
-    "eyebrow": "CONTACT",
-    "title": "想提高英语？先聊聊",
-    "subtitle": "留下你的联系方式和学习需求，我会尽快和你联系，免费沟通课程安排。",
+    "eyebrow": "Get in touch",
+    "title": "开始你的\n英语进阶",
+    "subtitle": "留下联系方式，或直接打电话给我。第一次沟通免费，聊聊你的目标和情况。",
     "phone": "15554308113",
     "wechat": "",
     "address": "山东省济宁市嘉祥县",
-    "formNote": "填写下方信息提交后，会直接发送到我的邮箱，我看到后第一时间回复你。"
+    "formNote": "提交后信息会发送到我的邮箱，我会尽快回复。"
   },
   "footer": {
-    "copyright": "兴睿英语 · 用心做好每一次辅导",
-    "note": "小学 / 初中 / 高中英语 · 线上一对一 · 线下面对面"
+    "tagline": "English, elevated."
   }
 }

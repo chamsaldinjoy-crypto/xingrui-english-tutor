@@ -1,164 +1,155 @@
 (function () {
-  let content = null;
-
   const ICONS = {
-    laptop: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',
-    globe: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>',
-    home: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
-    target: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',
-    chart: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
-    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
-    heart: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>',
-    phone: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>',
-    wechat: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+    laptop:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',
+    pin:'<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    arrow:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7h10v10"/></svg>'
   };
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const nl2br = s => esc(s).replace(/\n/g,'<br>');
 
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function render(c){
+    const b=c.brand,h=c.hero,ct=c.contact,f=c.footer;
+    document.title='Joy Jia English · 兴睿英语';
+    document.getElementById('brandMark').textContent=b.mark;
+    document.getElementById('brandName').textContent='Joy Jia English';
 
-  function render(c) {
-    content = c;
-    document.title = c.siteName + ' · ' + c.siteTagline;
-    const h = c.hero, a = c.about, ct = c.contact, f = c.footer;
-    const teacherName = a.title.replace(/^你好[，,]?\s*我是/, '');
-
-    document.getElementById('logoText').textContent = c.siteName;
-    document.getElementById('logoMark').textContent = (c.siteName || '英').trim().charAt(0);
-
-    document.getElementById('hero').innerHTML = `
-      <div class="container hero-inner">
-        <div>
-          <span class="badge"><span class="badge-dot"></span>${esc(h.badge)}</span>
-          <h1>${esc(h.title)}</h1>
-          <p class="subtitle">${esc(h.subtitle)}</p>
-          <div class="hero-buttons">
-            <a href="#contact" class="btn btn-primary">${esc(h.primaryCta)}</a>
-            <a href="#courses" class="btn btn-ghost">${esc(h.secondaryCta)}</a>
-          </div>
-          <div class="stats">
-            <div><div class="stat-value">${esc(h.stat1Value)}</div><div class="stat-label">${esc(h.stat1Label)}</div></div>
-            <div><div class="stat-value">${esc(h.stat2Value)}</div><div class="stat-label">${esc(h.stat2Label)}</div></div>
-            <div><div class="stat-value">${esc(h.stat3Value)}</div><div class="stat-label">${esc(h.stat3Label)}</div></div>
-          </div>
-        </div>
-        <div class="hero-card">
-          <div class="hero-card-top">
-            <div class="hero-card-avatar">${esc(teacherName.charAt(0) || '贾')}</div>
-            <div><div class="hero-card-name">${esc(teacherName)}</div><div class="hero-card-role">英语家教 · 线上一对一 / 线下上门</div></div>
-          </div>
-          <div class="hero-card-tags">${(a.badges||[]).slice(0,4).map(b=>`<span class="tag">${esc(b)}</span>`).join('')}</div>
-          <div class="hero-card-note"><span>✦</span><span>${esc(a.paragraphs[0]||'')}</span></div>
-        </div>
+    document.getElementById('hero').innerHTML=`
+      <div class="eyebrow">${esc(h.eyebrow)}</div>
+      <h1><span class="dim">${esc(h.titleLine1)}</span><br><span class="gold">${esc(h.titleLine2)}</span></h1>
+      <p class="hero-sub">${esc(h.subtitle)}</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-solid">${esc(h.primaryCta)} ${ICONS.arrow}</a>
+        <a href="#faculty" class="btn btn-outline">${esc(h.secondaryCta)}</a>
+      </div>
+      <div class="hero-meta">
+        <div><div class="m-val">${esc(h.meta1Value)}</div><div class="m-lab">${esc(h.meta1Label)}</div></div>
+        <div><div class="m-val">${esc(h.meta2Value)}</div><div class="m-lab">${esc(h.meta2Label)}</div></div>
+        <div><div class="m-val">${esc(h.meta3Value)}</div><div class="m-lab">${esc(h.meta3Label)}</div></div>
       </div>`;
 
-    document.getElementById('aboutBody').innerHTML = `
-      <div class="container about-grid">
-        <div class="about-visual">
-          <div class="big-q">“</div>
-          <div class="about-visual-block">
-            <span class="eyebrow">${esc(a.eyebrow)}</span>
-            <h3>${esc(a.paragraphs[1]||a.paragraphs[0]||'')}</h3>
-            <p>—— ${esc(teacherName)}</p>
-          </div>
-        </div>
-        <div class="about-text">
-          <span class="eyebrow">${esc(a.eyebrow)}</span>
-          <h2>${esc(a.title)}</h2>
-          ${(a.paragraphs||[]).map(p=>`<p>${esc(p)}</p>`).join('')}
-          <div class="badges">${(a.badges||[]).map(b=>`<span class="badge-pill"><span class="tick">✓</span>${esc(b)}</span>`).join('')}</div>
-        </div>
+    document.getElementById('modesBody').innerHTML=`
+      <div class="sec-head reveal"><div class="eyebrow">How we meet</div><h2>${esc(c.modesTitle)}</h2><p>${esc(c.modesSubtitle)}</p></div>
+      <div class="mode-grid">
+        ${(c.modes||[]).map(m=>`
+          <a href="#contact" class="mode-card reveal">
+            <span class="mode-num">${esc(m.num)}</span>
+            <span class="mode-arrow">${ICONS.arrow}</span>
+            <div class="mode-icon">${ICONS[m.icon]||ICONS.laptop}</div>
+            <h3>${esc(m.title)}</h3>
+            <p>${esc(m.desc)}</p>
+            <div class="mode-tags">${(m.tags||[]).map(t=>`<span class="mode-tag">${esc(t)}</span>`).join('')}</div>
+          </a>`).join('')}
       </div>`;
 
-    document.getElementById('coursesBody').innerHTML = `
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">COURSES</span><h2>${esc(c.coursesTitle)}</h2><p>${esc(c.coursesSubtitle)}</p></div>
-        <div class="course-grid">
-          ${(c.courses||[]).map(co=>`
-            <div class="course-card">
-              <div class="course-icon">${ICONS[co.icon]||ICONS.laptop}</div>
-              <div class="course-tag">${esc(co.tag)}</div>
-              <h3>${esc(co.title)}</h3>
-              <div class="desc">${esc(co.desc)}</div>
-              <ul class="course-points">${(co.points||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
-            </div>`).join('')}
+    document.getElementById('facultyBody').innerHTML=`
+      <div class="faculty-intro reveal">
+        <div class="sec-head" style="margin-bottom:0"><div class="eyebrow">The faculty</div><h2>${esc(c.facultyTitle)}</h2><p>${esc(c.facultySubtitle)}</p></div>
+        <div class="faculty-hint"><span class="dot"></span>${esc(c.facultyHint)}</div>
+      </div>
+      <div class="faculty-rail">
+        ${(c.teachers||[]).map((t,i)=>{
+          const initials=(t.name||'?').trim().charAt(0).toUpperCase();
+          const photo=t.photo?`<img src="${esc(t.photo)}" alt="${esc(t.name)}">`:`<div class="ph g${(i%6)+1}">${esc(initials)}</div>`;
+          return `<article class="teacher">
+            <div class="teacher-photo">${photo}<span class="teacher-badge">${esc(t.badge)}</span>
+              <div class="teacher-info">
+                <div class="teacher-name">${esc(t.name)}</div>
+                <div class="teacher-role">${esc(t.role)} · ${esc(t.nameCn)}</div>
+                <div class="teacher-detail">${esc(t.detail)}</div>
+                <div class="teacher-tags">${(t.tags||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+              </div>
+            </div>
+          </article>`;
+        }).join('')}
+      </div>
+      <div class="faculty-foot"><span>← 左右滑动浏览 →</span><span>6 位老师 · 总有一位适合你</span></div>`;
+
+    document.getElementById('aboutBody').innerHTML=`
+      <div class="eyebrow reveal">${esc(c.statement.eyebrow)}</div>
+      <div class="big reveal" style="margin-top:26px">
+        ${esc(c.statement.bigLine1)}<br>
+        ${c.statement.bigLine2.replace(/<em>(.*?)<\/em>/g,'<em>$1</em>')}<br>
+        ${c.statement.bigLine3.replace(/<em>(.*?)<\/em>/g,'<em>$1</em>')}
+      </div>
+      <div class="statement-grid reveal">
+        ${(c.statement.stats||[]).map(s=>`<div><div class="sg-num">${esc(s.value)}</div><div class="sg-lab">${esc(s.label)}</div></div>`).join('')}
+      </div>`;
+
+    document.getElementById('coursesBody').innerHTML=`
+      <div class="sec-head reveal"><div class="eyebrow">Curriculum</div><h2>${esc(c.coursesTitle)}</h2></div>
+      <div class="course-list">
+        ${(c.courses||[]).map(x=>`
+          <div class="course-row reveal">
+            <div class="cr-num">${esc(x.num)}</div>
+            <h3>${esc(x.title)}</h3>
+            <p>${esc(x.desc)}</p>
+            <span class="cr-go">${ICONS.arrow}</span>
+          </div>`).join('')}
+      </div>`;
+
+    const email=c.contactEmail||'';
+    const formReady=email && !/YOUR_EMAIL/.test(email);
+    const action=formReady?'https://formsubmit.co/'+email.replace(/\s/g,''):'';
+    const contactLines=[];
+    if(ct.phone) contactLines.push(`<div class="cl"><span class="k">电话</span><span class="v">${esc(ct.phone)}</span></div>`);
+    if(ct.wechat) contactLines.push(`<div class="cl"><span class="k">微信</span><span class="v">${esc(ct.wechat)}</span></div>`);
+    contactLines.push(`<div class="cl"><span class="k">所在地</span><span class="v">${esc(ct.address)}</span></div>`);
+
+    document.getElementById('contactBody').innerHTML=`
+      <div class="contact-left reveal">
+        <div class="eyebrow">${esc(ct.eyebrow)}</div>
+        <h2 style="margin-top:22px">${nl2br(ct.title)}</h2>
+        <p>${esc(ct.subtitle)}</p>
+        <div class="contact-lines">${contactLines.join('')}</div>
+      </div>
+      <form class="form-card reveal" id="inquiryForm" ${action?`action="${esc(action)}" method="POST"`:''}>
+        <input type="hidden" name="_subject" value="网站咨询 - Joy Jia English">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="frow">
+          <div class="field"><label>你的称呼 *</label><input name="name" required maxlength="40" placeholder="怎么称呼你"></div>
+          <div class="field"><label>联系方式 *</label><input name="phone" required maxlength="60" placeholder="手机号 / 微信"></div>
         </div>
-        <p class="course-note">※ 具体课程安排与费用，欢迎联系沟通，我们会根据你的情况详细说明。</p>
-      </div>`;
-
-    document.getElementById('whyBody').innerHTML = `
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">WHY ME</span><h2>${esc(c.whyTitle)}</h2><p>${esc(c.whySubtitle)}</p></div>
-        <div class="why-grid">
-          ${(c.why||[]).map(w=>`
-            <div class="why-card"><div class="why-icon">${ICONS[w.icon]||ICONS.target}</div><h3>${esc(w.title)}</h3><p>${esc(w.desc)}</p></div>`).join('')}
+        <div class="frow">
+          <div class="field"><label>年级</label><select name="grade"><option value="">请选择</option><option>小学</option><option>初中</option><option>高中</option></select></div>
+          <div class="field"><label>上课方式</label><select name="mode"><option value="">请选择</option><option>线上授课</option><option>线下上门</option><option>都可以</option></select></div>
         </div>
-      </div>`;
+        <div class="field"><label>选择的老师</label><select name="teacher"><option value="">暂未决定</option>${(c.teachers||[]).map(t=>`<option>${esc(t.name)} · ${esc(t.nameCn)}</option>`).join('')}</select></div>
+        <div class="field"><label>想说的话</label><textarea name="message" maxlength="600" placeholder="比如：年级、科目、目前情况、希望达到的目标……"></textarea></div>
+        <p class="form-note">${esc(ct.formNote)}</p>
+        <button type="submit" class="btn btn-solid" style="width:100%">提交咨询 ${ICONS.arrow}</button>
+        <div class="form-status" id="formStatus"></div>
+      </form>`;
 
-    document.getElementById('areaBody').innerHTML = `
-      <div class="container">
-        <h2>${esc(c.areaTitle)}</h2>
-        <p>${esc(c.areaText)}</p>
-        <div class="area-chips"><span class="area-chip">线上一对一 · 不限地点</span><span class="area-chip">线下上门 · 嘉祥县及周边</span><span class="area-chip">小学 / 初中 / 高中</span></div>
-      </div>`;
-
-    const contactItems = [];
-    if (ct.phone) contactItems.push(`<div class="contact-item"><div class="contact-item-icon">${ICONS.phone}</div><div><div class="contact-item-label">电话</div><div class="contact-item-value">${esc(ct.phone)}</div></div></div>`);
-    if (ct.wechat) contactItems.push(`<div class="contact-item"><div class="contact-item-icon">${ICONS.wechat}</div><div><div class="contact-item-label">微信</div><div class="contact-item-value">${esc(ct.wechat)}</div></div></div>`);
-    contactItems.push(`<div class="contact-item"><div class="contact-item-icon">${ICONS.pin}</div><div><div class="contact-item-label">所在地</div><div class="contact-item-value">${esc(ct.address)}</div></div></div>`);
-
-    const email = c.contactEmail || '';
-    const formAction = email && !/YOUR_EMAIL/.test(email) ? 'https://formsubmit.co/' + email.replace(/\s/g, '') : '';
-    const formReady = !!formAction;
-
-    document.getElementById('contactBody').innerHTML = `
-      <div class="container contact-grid">
-        <div class="contact-info">
-          <span class="eyebrow">${esc(ct.eyebrow)}</span>
-          <h2>${esc(ct.title)}</h2>
-          <p class="subtitle">${esc(ct.subtitle)}</p>
-          ${contactItems.join('')}
-        </div>
-        <form class="form-card" id="inquiryForm" ${formAction ? `action="${esc(formAction)}" method="POST"` : ''}>
-          <input type="hidden" name="_subject" value="网站咨询 - 兴睿英语">
-          <input type="hidden" name="_captcha" value="false">
-          <div class="form-row">
-            <div class="field"><label>你的称呼 *</label><input name="name" maxlength="40" required placeholder="怎么称呼你"></div>
-            <div class="field"><label>联系方式 *</label><input name="phone" maxlength="60" required placeholder="手机号或微信号"></div>
-          </div>
-          <div class="form-row">
-            <div class="field"><label>年级</label><select name="grade"><option value="">请选择</option><option>小学</option><option>初中</option><option>高中</option></select></div>
-            <div class="field"><label>感兴趣的方式</label><select name="course_type"><option value="">请选择</option><option>线上一对一</option><option>外教口语</option><option>线下上门</option><option>都可以</option></select></div>
-          </div>
-          <div class="field"><label>想说的话</label><textarea name="message" maxlength="600" placeholder="比如：想补哪个年级、哪一门、目前的成绩情况……"></textarea></div>
-          <p class="form-note">${esc(ct.formNote)}</p>
-          <button type="submit" class="btn btn-primary" style="width:100%">提交咨询</button>
-          <div class="form-status" id="formStatus"></div>
-        </form>
-      </div>`;
-
-    if (!formReady) {
-      const st = document.getElementById('formStatus');
-      st.className = 'form-status err';
-      st.textContent = '提示：站长还未配置接收邮箱，暂时无法通过表单提交。请先在后台填写接收邮箱。';
-      document.getElementById('inquiryForm').addEventListener('submit', e => {
-        e.preventDefault();
-        alert('站长还未配置接收邮箱，暂时无法提交。');
-      });
+    if(!formReady){
+      const st=document.getElementById('formStatus');
+      st.className='form-status err';
+      st.textContent='提示：请直接拨打上方电话联系，表单邮箱待站长配置。';
+      document.getElementById('inquiryForm').addEventListener('submit',e=>{e.preventDefault();alert('请直接拨打页面上的电话联系我。');});
     }
 
-    document.getElementById('footer').innerHTML = `
-      <div class="container"><h3>${esc(f.copyright)}</h3><p>${esc(f.note)}</p></div>`;
+    document.getElementById('footer').innerHTML=`
+      <div class="footer-brand">Joy Jia <span>English</span></div>
+      <div class="footer-note">${esc(b.tagline)} · ${esc(f.tagline)} · 嘉祥县</div>`;
+
+    setupReveal();
+    setupNav();
   }
 
-  document.getElementById('menuBtn').addEventListener('click', function(){
-    document.getElementById('navLinks').classList.toggle('open');
-  });
+  function setupReveal(){
+    const els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:.12});
+    els.forEach(e=>io.observe(e));
+  }
+  function setupNav(){
+    const nav=document.getElementById('nav');
+    window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+    document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+  }
 
-  // Load site content from local content.json (no backend required)
-  fetch('content.json', { cache: 'no-store' })
-    .then(r => { if (!r.ok) throw new Error('content.json not found'); return r.json(); })
-    .then(render)
-    .catch(() => {
-      document.body.innerHTML = '<div style="padding:60px 20px;text-align:center;font-family:sans-serif"><h2>网站内容加载失败</h2><p>请确认 content.json 文件与 index.html 在同一目录。</p></div>';
-    });
+  fetch('content.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(render)
+    .catch(()=>{document.body.innerHTML='<div style="padding:80px 20px;color:#fff;font-family:sans-serif;text-align:center"><h2>内容加载失败</h2><p>请确认 content.json 与页面在同一目录。</p></div>';});
 })();

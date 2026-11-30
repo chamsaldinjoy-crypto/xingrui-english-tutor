@@ -1,58 +1,37 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>网站管理后台 · 兴睿英语</title>
-  <link rel="stylesheet" href="admin.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理后台 · Joy Jia English</title>
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
-  <div id="setupView">
-    <div class="login-box">
-      <h2>网站管理后台</h2>
-      <p>第一次使用，需要连接你的 GitHub 仓库。信息只保存在你自己的浏览器里，不会上传到任何服务器。</p>
-      <div class="field">
-        <label>GitHub 用户名</label>
-        <input id="cfgOwner" placeholder="例如 zhangsan" autocomplete="off">
-        <div class="hint">仓库地址 github.com/用户名/仓库名 里的用户名</div>
-      </div>
-      <div class="field">
-        <label>仓库名</label>
-        <input id="cfgRepo" placeholder="例如 tutor-website" autocomplete="off">
-      </div>
-      <div class="field">
-        <label>分支名</label>
-        <input id="cfgBranch" value="main" placeholder="main 或 master">
-      </div>
-      <div class="field">
-        <label>GitHub 访问令牌</label>
-        <input id="cfgToken" type="password" placeholder="ghp_ 或 github_pat_ 开头" autocomplete="off">
-        <div class="hint">在 GitHub 设置里生成的令牌，需要勾选 repo 权限。只看得到你自己浏览器里，别人打不开。</div>
-      </div>
-      <button class="btn btn-primary" id="connectBtn" style="width:100%">连接并加载网站内容</button>
-      <div class="msg" id="setupMsg"></div>
-    </div>
+<div id="setupView">
+  <div class="login-box">
+    <h2>网站管理后台</h2>
+    <p>连接你的 GitHub 仓库即可编辑网站。信息只保存在你自己的浏览器里。</p>
+    <div class="field"><label>GitHub 用户名</label><input id="cfgOwner" placeholder="chamsaldinjoy-crypto"></div>
+    <div class="field"><label>仓库名</label><input id="cfgRepo" placeholder="xingrui-english-tutor"></div>
+    <div class="field"><label>分支名</label><input id="cfgBranch" value="main"></div>
+    <div class="field"><label>GitHub 访问令牌</label><input id="cfgToken" type="password" placeholder="ghp_ 或 github_pat_ 开头"><div class="hint">需勾选 repo 权限。只在你自己浏览器里。</div></div>
+    <button class="btn btn-primary" id="connectBtn" style="width:100%">连接并加载网站内容</button>
+    <div class="msg" id="setupMsg"></div>
   </div>
-
-  <div id="appView" style="display:none">
-    <div class="top">
-      <div class="wrap">
-        <h1>网站管理后台</h1>
-        <div class="who">
-          <span id="repoLabel"></span>
-          <button class="btn btn-ghost" id="resetBtn">切换仓库</button>
-        </div>
-      </div>
+</div>
+<div id="appView" style="display:none">
+  <div class="top"><div class="wrap">
+    <h1>管理后台 · Joy Jia English</h1>
+    <div class="who"><span id="repoLabel"></span><button class="btn btn-ghost" id="resetBtn">切换仓库</button></div>
+  </div></div>
+  <div class="wrap">
+    <div class="savebar" style="margin-top:20px;position:static">
+      <div class="status" id="saveStatus">改完点「保存并发布」，约 1 分钟后网站自动更新。</div>
+      <button class="btn btn-primary" id="saveBtn">保存并发布</button>
     </div>
-    <div class="wrap">
-      <div class="savebar" style="margin-top:20px;position:static">
-        <div class="status" id="saveStatus">改完后点「保存并发布」，网站会在约 1 分钟后自动更新。</div>
-        <button class="btn btn-primary" id="saveBtn">保存并发布</button>
-      </div>
-      <div id="editor"></div>
-    </div>
+    <div id="editor"></div>
   </div>
-
-  <script src="admin.js"></script>
+</div>
+<script src="admin.js"></script>
 </body>
 </html>
