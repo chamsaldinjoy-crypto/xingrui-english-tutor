@@ -1,0 +1,79 @@
+/* ============ Layer 1: primitive tokens ============ */
+:root{
+  /* warm neutral paper */
+  --p-white:#ffffff;
+  --p-paper:#fbfaf7;
+  --p-sand:#f3f0e9;
+  --p-line:#e6e2d9;
+  --p-line-strong:#d6d0c3;
+
+  /* ink */
+  --p-ink-900:#14251f;
+  --p-ink-800:#1d332b;
+  --p-ink-600:#456055;
+  --p-ink-500:#5f776d;
+  --p-ink-400:#8a9a92;
+
+  /* pine green */
+  --p-pine-900:#123b2c;
+  --p-pine-700:#1c5b42;
+  --p-pine-600:#257352;
+  --p-pine-500:#2f8a63;
+  --p-pine-100:#e7f1eb;
+  --p-pine-50:#f2f8f4;
+
+  /* clay accent */
+  --p-clay-600:#b6603c;
+  --p-clay-100:#f7e9e2;
+
+  /* spaces */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px;
+  --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px; --s-10:128px;
+
+  /* type */
+  --t-xs:12px; --t-sm:14px; --t-base:16px; --t-lg:19px;
+  --t-xl:26px; --t-2xl:38px; --t-3xl:56px; --t-display:80px;
+
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+
+/* ============ Layer 2: semantic tokens ============ */
+:root{
+  --bg:var(--p-paper);
+  --bg-raised:var(--p-white);
+  --bg-sand:var(--p-sand);
+  --bg-tint:var(--p-pine-50);
+  --text:var(--p-ink-900);
+  --text-secondary:var(--p-ink-600);
+  --text-muted:var(--p-ink-500);
+  --line:var(--p-line);
+  --line-strong:var(--p-line-strong);
+  --primary:var(--p-pine-700);
+  --primary-hover:var(--p-pine-900);
+  --primary-soft:var(--p-pine-100);
+  --accent:var(--p-clay-600);
+  --accent-soft:var(--p-clay-100);
+  --on-primary:#ffffff;
+
+  --font-sans:"Inter","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+}
+
+/* ============ Layer 3: component tokens ============ */
+:root{
+  --btn-bg:var(--primary);
+  --btn-fg:var(--on-primary);
+  --btn-radius:999px;
+  --card-bg:var(--bg-raised);
+  --card-line:var(--line);
+  --focus-ring:var(--primary);
+}
+
+/* ============ browser surfaces themed ============ */
+*::selection{background:var(--p-pine-100);color:var(--p-pine-900)}
+html{scrollbar-color:var(--p-line-strong) var(--p-paper);scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--p-paper)}
+::-webkit-scrollbar-thumb{background:var(--p-line-strong);border-radius:10px;border:3px solid var(--p-paper)}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px;border-radius:4px}
+input,textarea,select{caret-color:var(--primary)}

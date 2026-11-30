@@ -4,32 +4,53 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>管理后台 · Joy Jia English</title>
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<div id="setupView">
-  <div class="login-box">
-    <h2>网站管理后台</h2>
-    <p>连接你的 GitHub 仓库即可编辑网站。信息只保存在你自己的浏览器里。</p>
-    <div class="field"><label>GitHub 用户名</label><input id="cfgOwner" placeholder="chamsaldinjoy-crypto"></div>
-    <div class="field"><label>仓库名</label><input id="cfgRepo" placeholder="xingrui-english-tutor"></div>
-    <div class="field"><label>分支名</label><input id="cfgBranch" value="main"></div>
-    <div class="field"><label>GitHub 访问令牌</label><input id="cfgToken" type="password" placeholder="ghp_ 或 github_pat_ 开头"><div class="hint">需勾选 repo 权限。只在你自己浏览器里。</div></div>
-    <button class="btn btn-primary" id="connectBtn" style="width:100%">连接并加载网站内容</button>
-    <div class="msg" id="setupMsg"></div>
-  </div>
-</div>
+<div id="setupView"><div class="login-box">
+  <h2>网站管理后台</h2>
+  <p>连接你的 GitHub 仓库即可编辑网站、查看咨询。信息只保存在你自己的浏览器里。</p>
+  <div class="field"><label>GitHub 用户名</label><input id="cfgOwner" placeholder="chamsaldinjoy-crypto"></div>
+  <div class="field"><label>仓库名</label><input id="cfgRepo" placeholder="xingrui-english-tutor"></div>
+  <div class="field"><label>分支名</label><input id="cfgBranch" value="main"></div>
+  <div class="field"><label>GitHub 访问令牌</label><input id="cfgToken" type="password" placeholder="ghp_ 或 github_pat_ 开头"><div class="hint">需勾选 repo 权限。只存在你自己浏览器。</div></div>
+  <button class="btn btn-primary" id="connectBtn" style="width:100%">连接</button>
+  <div class="msg" id="setupMsg"></div>
+</div></div>
+
 <div id="appView" style="display:none">
   <div class="top"><div class="wrap">
-    <h1>管理后台 · Joy Jia English</h1>
+    <h1>管理后台</h1>
     <div class="who"><span id="repoLabel"></span><button class="btn btn-ghost" id="resetBtn">切换仓库</button></div>
   </div></div>
   <div class="wrap">
-    <div class="savebar" style="margin-top:20px;position:static">
-      <div class="status" id="saveStatus">改完点「保存并发布」，约 1 分钟后网站自动更新。</div>
-      <button class="btn btn-primary" id="saveBtn">保存并发布</button>
+    <div class="tabs">
+      <button class="tab active" data-tab="content">网站内容</button>
+      <button class="tab" data-tab="inbox">咨询收件箱 <span id="inqCount"></span></button>
     </div>
-    <div id="editor"></div>
+
+    <div class="panel active" id="panelContent">
+      <div class="savebar" style="margin-top:0;position:static">
+        <div class="status" id="saveStatus">改完点保存，约 1 分钟后网站更新。</div>
+        <button class="btn btn-primary" id="saveBtn">保存并发布</button>
+      </div>
+      <div id="editor"></div>
+    </div>
+
+    <div class="panel" id="panelInbox">
+      <div class="card"><h3>家长咨询收件箱</h3><p class="sub">家长提交的表单会发到你的邮箱；这里是可管理的记录。只有用你的令牌登录才看得到。</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="refreshInq">刷新记录</button>
+          <button class="btn btn-primary" id="addInq">+ 手动添加一条</button>
+        </div>
+      </div>
+      <div id="inqList"></div>
+      <div class="savebar" style="position:static;margin-top:16px">
+        <div class="status">改动需点下方按钮提交到仓库。</div>
+        <button class="btn btn-primary" id="saveInqBtn">保存收件箱</button>
+      </div>
+    </div>
   </div>
 </div>
 <script src="admin.js"></script>

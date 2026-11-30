@@ -1,69 +1,64 @@
 {
   "brand": {
-    "nameCn": "兴睿英语",
-    "nameEn": "JOY JIA ENGLISH",
-    "mark": "JJ",
-    "tagline": "English, elevated."
+    "name": "Joy Jia English",
+    "cn": "兴睿英语",
+    "mark": "JJ"
   },
   "contactEmail": "YOUR_EMAIL@example.com",
   "hero": {
-    "eyebrow": "嘉祥 · 一对一英语辅导",
-    "titleLine1": "Speak with",
-    "titleLine2": "confidence.",
-    "subtitle": "从小学到高中，线上一对一与线下上门两种授课方式。不止提分，更让你真正敢开口、会用英语。",
-    "primaryCta": "预约一次沟通",
+    "titleLine1": "让英语，",
+    "titleLine2": "成为你的<em>底气</em>。",
+    "lede": "从小学到高中，一对一英语辅导。线上与线下都可以，先弄懂你卡在哪里，再一起把它学好。",
+    "primaryCta": "聊聊你的情况",
     "secondaryCta": "认识老师",
-    "meta1Value": "1:1",
-    "meta1Label": "专属定制",
-    "meta2Value": "6",
-    "meta2Label": "位授课老师",
-    "meta3Value": "2",
-    "meta3Label": "种上课方式"
+    "note1": "一对一专属辅导",
+    "note2": "线上 / 线下可选",
+    "note3": "嘉祥本地"
   },
-  "modesTitle": "选择你的上课方式",
-  "modesSubtitle": "两种方式，同样的专注。按你的节奏和场景自由选择，也可以随时切换。",
+  "modesTitle": "怎么上课，你来定",
+  "modesDesc": "线上方便灵活，线下当面讲解。两种方式都能一对一，随时可以切换。",
   "modes": [
     {
-      "icon": "laptop",
-      "num": "01",
-      "title": "线上授课",
-      "desc": "打破距离限制， anywhere, anytime。屏幕那头是专注的老师，屏幕这头是你最熟悉的环境。课程可回放，随时温习。",
-      "tags": ["一对一视频", "课程可回放", "国内 / 外教可选", "时间灵活"]
+      "glyph": "laptop",
+      "kicker": "线上授课",
+      "title": "在任何地方，都能好好上课",
+      "desc": "视频一对一，时间地点随你。课程可以回放，没听懂的地方随时再看一遍。国内老师和外教都可以选。",
+      "tags": ["视频一对一", "课程可回放", "时间灵活", "国内 / 外教"]
     },
     {
-      "icon": "pin",
-      "num": "02",
-      "title": "线下上门",
-      "desc": "面对面讲解，当场答疑，学习状态看得见。在嘉祥县及周边提供上门辅导，把课堂搬到你的家里。",
-      "tags": ["面对面", "当场答疑", "嘉祥县上门", "专注高效"]
+      "glyph": "pin",
+      "kicker": "线下上门",
+      "title": "面对面，讲得更透",
+      "desc": "在嘉祥县及周边上门辅导。当面讲解、当场答疑，学习状态看得见，问题不隔夜。",
+      "tags": ["面对面讲解", "当场答疑", "嘉祥县上门", "专注高效"]
     }
   ],
-  "facultyTitle": "选择你的老师",
-  "facultySubtitle": "六位老师，六种风格。把鼠标移到照片上，认识每一位。",
-  "facultyHint": "悬停查看老师介绍",
+  "facultyTitle": "选择适合你的老师",
+  "facultyDesc": "六位老师，各有专长。把鼠标移到照片上，看看谁最适合你。",
+  "facultyTip": "向左或向右滑动，浏览全部老师",
   "teachers": [
     {
       "badge": "主讲 · 国内教师",
       "name": "Joy Jia",
-      "nameCn": "贾兴睿",
+      "cn": "贾兴睿",
       "role": "Founding Tutor",
       "photo": "",
-      "detail": "英语四六级、外研社演讲比赛经历。擅长把复杂的知识点讲简单，先找到卡点再有针对性地补。",
+      "detail": "英语四六级、外研社演讲比赛经历。擅长把复杂知识点讲简单，先找到卡点再针对性补。",
       "tags": ["中高考", "语法词汇", "应试提分"]
     },
     {
       "badge": "外教 · 口语",
       "name": "Emma",
-      "nameCn": "外教老师",
+      "cn": "外教老师",
       "role": "Oral English",
       "photo": "",
-      "detail": "地道发音与日常语感，带你开口说、把学过的知识真正用起来。轻松的对话场景，不再害怕张嘴。",
+      "detail": "地道发音与语感，带你开口说。轻松的对话场景，让学过的知识真正用起来。",
       "tags": ["口语陪练", "发音纠正", "场景对话"]
     },
     {
       "badge": "国内教师",
       "name": "Lin",
-      "nameCn": "阅读专项",
+      "cn": "阅读专项",
       "role": "Reading",
       "photo": "",
       "detail": "专注阅读理解与长难句拆解，帮你建立解题逻辑，从看懂到做对。",
@@ -72,44 +67,44 @@
     {
       "badge": "国内教师",
       "name": "Chen",
-      "nameCn": "语法专项",
+      "cn": "语法专项",
       "role": "Grammar",
       "photo": "",
-      "detail": "把零散的语法点串成体系，用最讲得通的方式解释每一个规则。",
+      "detail": "把零散的语法点串成体系，用最能讲通的方式解释每一条规则。",
       "tags": ["语法体系", "基础巩固", "错题梳理"]
     },
     {
       "badge": "外教 · 听说",
       "name": "Daniel",
-      "nameCn": "外教老师",
+      "cn": "外教老师",
       "role": "Listening & Speaking",
       "photo": "",
-      "detail": "沉浸式听说训练，从听懂到表达，帮你建立英语思维。",
+      "detail": "沉浸式听说训练，从听懂到表达，慢慢建立英语思维。",
       "tags": ["听力", "口语表达", "英语思维"]
     },
     {
       "badge": "国内教师",
       "name": "Wang",
-      "nameCn": "启蒙基础",
+      "cn": "启蒙基础",
       "role": "Foundation",
       "photo": "",
-      "detail": "耐心细致，专攻低龄启蒙与基础夯实，让英语学习从一开始就走对路。",
+      "detail": "耐心细致，专攻低龄启蒙与基础夯实，让英语从一开始就走对路。",
       "tags": ["小学启蒙", "兴趣培养", "基础夯实"]
     }
   ],
-  "statement": {
-    "eyebrow": "What I believe",
-    "bigLine1": "英语不是背出来的，",
-    "bigLine2": "是<em>用</em>出来的。",
-    "bigLine3": "我做的，是帮你找到<em>开口</em>的勇气。",
-    "stats": [
-      { "value": "1:1", "label": "专属定制" },
-      { "value": "6", "label": "授课老师" },
-      { "value": "2", "label": "上课方式" },
-      { "value": "∞", "label": "耐心与认真" }
-    ]
-  },
-  "coursesTitle": "课程内容",
+  "statementTitle": "我相信的事",
+  "statement": [
+    "英语不是背出来的，是<em>用</em>出来的。",
+    "我要做的，是帮你找到<em>开口</em>的勇气。",
+    "每个孩子节奏不同，所以每一课都<em>为你准备</em>。"
+  ],
+  "stats": [
+    { "value": "1:1", "label": "专属定制" },
+    { "value": "6", "label": "位授课老师" },
+    { "value": "2", "label": "种上课方式" },
+    { "value": "耐心", "label": "每一节课" }
+  ],
+  "coursesTitle": "我们学什么",
   "courses": [
     { "num": "01", "title": "基础巩固", "desc": "词汇、语法、句型系统梳理，把地基打牢。" },
     { "num": "02", "title": "应试提分", "desc": "紧扣校内教材与考试要求，阅读、写作专项突破。" },
@@ -117,15 +112,14 @@
     { "num": "04", "title": "启蒙入门", "desc": "小学阶段兴趣培养，让英语成为习惯。" }
   ],
   "contact": {
-    "eyebrow": "Get in touch",
-    "title": "开始你的\n英语进阶",
-    "subtitle": "留下联系方式，或直接打电话给我。第一次沟通免费，聊聊你的目标和情况。",
+    "title": "先聊聊，\n再决定",
+    "desc": "第一次沟通不收费。说说年级、科目和现在的情況，我帮你看看该怎么学。",
     "phone": "15554308113",
     "wechat": "",
     "address": "山东省济宁市嘉祥县",
-    "formNote": "提交后信息会发送到我的邮箱，我会尽快回复。"
+    "formNote": "提交后信息会发到我的邮箱，我会尽快回复你。"
   },
   "footer": {
-    "tagline": "English, elevated."
+    "note": "小学 / 初中 / 高中英语 · 线上一对一 · 线下上门 · 嘉祥县"
   }
 }

@@ -3,52 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Joy Jia English 兴睿英语 — 嘉祥一对一英语辅导，线上与线下授课，六位专业老师。">
+<meta name="description" content="Joy Jia English 兴睿英语 — 嘉祥一对一英语辅导，线上与线下授课。">
 <title>Joy Jia English · 兴睿英语</title>
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="ambient"></div>
-<div class="grid-lines"></div>
-
-<nav class="site-nav" id="nav">
-  <div class="container nav-inner">
-    <a href="#top" class="brand">
-      <span class="brand-mark" id="brandMark">JJ</span>
-      <span id="brandName">Joy Jia English</span>
-      <span class="brand-sub" id="brandSub">Elevated</span>
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href="#modes">上课方式</a>
-      <a href="#faculty">选择老师</a>
-      <a href="#about">理念</a>
-      <a href="#courses">课程</a>
-      <a href="#contact" class="nav-cta">开始沟通</a>
-    </div>
-    <button class="menu-btn" id="menuBtn">☰</button>
+<nav class="nav" id="nav"><div class="container nav-inner">
+  <a href="#top" class="brand"><span class="brand-mark" id="mark">JJ</span><span id="brandName">Joy Jia English</span><span class="brand-cn" id="brandCn"></span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#modes">上课方式</a><a href="#faculty">老师</a><a href="#about">理念</a><a href="#courses">课程</a>
+    <a href="#contact" class="nav-cta">聊聊情况</a>
   </div>
-</nav>
+  <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+</div></nav>
 
 <main>
-  <header class="hero" id="top"><div class="container hero-inner" id="hero"></div><div class="hero-visual"></div>
-    <div class="scroll-hint"><span>Scroll</span><span class="line"></span></div>
-  </header>
+  <header class="hero" id="top"><div class="container hero-inner" id="hero"></div></header>
 
-  <section id="modes"><div class="container" id="modesBody"></div></section>
+  <section id="modes" class="alt"><div class="container" id="modesBody"></div></section>
 
-  <section class="faculty" id="faculty"><div class="container" id="facultyBody"></div></section>
+  <section id="faculty"><div class="container" id="facultyBody"></div></section>
 
-  <section class="statement" id="about"><div class="container statement-inner" id="aboutBody"></div></section>
-
-  <div class="container"><div class="divider"></div></div>
+  <section id="about" class="alt"><div class="container" id="aboutBody"></div></section>
 
   <section id="courses"><div class="container" id="coursesBody"></div></section>
 
-  <section id="contact"><div class="container contact-wrap" id="contactBody"></div></section>
+  <section id="contact" class="alt"><div class="container contact-grid" id="contactBody"></div></section>
 </main>
 
-<footer class="site-footer"><div class="container" id="footer"></div></footer>
-
+<footer class="footer"><div class="container" id="footer"></div></footer>
 <script src="app.js"></script>
 </body>
 </html>
