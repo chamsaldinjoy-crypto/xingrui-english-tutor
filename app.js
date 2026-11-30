@@ -20,7 +20,7 @@
         <h1>${inlineEm(h.titleLine1)}<br>${inlineEm(h.titleLine2)}</h1>
         <p class="lede">${esc(h.lede)}</p>
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">${esc(h.primaryCta)} ${SVG.arrow}</a>
+          <a href="consult.html" class="btn btn-primary">${esc(h.primaryCta)} ${SVG.arrow}</a>
           <a href="#faculty" class="btn btn-quiet">${esc(h.secondaryCta)}</a>
         </div>
         <div class="hero-note">
@@ -42,8 +42,10 @@
       <div class="modes">
         ${(c.modes||[]).map(m=>`
           <article class="mode reveal">
-            <span class="mode-glyph">${SVG[m.glyph]||SVG.laptop}</span>
-            <div class="mode-kicker">${esc(m.kicker)}</div>
+            <div class="mode-head">
+              <span class="mode-kicker">${esc(m.kicker)}</span>
+              <span class="mode-glyph">${SVG[m.glyph]||SVG.laptop}</span>
+            </div>
             <h3>${esc(m.title)}</h3>
             <p>${esc(m.desc)}</p>
             <div class="mode-tags">${(m.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
@@ -71,15 +73,28 @@
           </article>`;
         }).join('')}
       </div>
-      <p class="faculty-tip">${esc(c.facultyTip)}</p>`;
-
-    document.getElementById('aboutBody').innerHTML=`
-      <div class="statement reveal">
-        <h2 class="sec-title" style="margin-bottom:var(--s-7)">${esc(c.statementTitle)}</h2>
-        ${(c.statement||[]).map(line=>`<p>${inlineEm(line)}</p>`).join('')}
-        <div class="statement-grid">
-          ${(c.stats||[]).map(s=>`<div><div class="stat-value">${esc(s.value)}</div><div class="stat-label">${esc(s.label)}</div></div>`).join('')}
+      <div class="faculty-controls">
+        <span class="faculty-tip">${esc(c.facultyTip)}</span>
+        <div class="teacher-nav">
+          <button class="prev" id="teacherPrev" aria-label="上一位老师">${SVG.arrow}</button>
+          <button class="next" id="teacherNext" aria-label="下一位老师">${SVG.arrow}</button>
         </div>
+      </div>`;
+
+    const st=c.statement||[];
+    document.getElementById('aboutBody').innerHTML=`
+      <h2 class="sec-title reveal" style="margin-bottom:var(--s-8)">${esc(c.statementTitle)}</h2>
+      <div class="manifesto reveal">
+        <div class="manifesto-mark" aria-hidden="true">“</div>
+        <div class="manifesto-body">
+          <p class="manifesto-lead">${inlineEm(st[0]||'')}</p>
+          <div class="manifesto-support">
+            ${st.slice(1).map(line=>`<p>${inlineEm(line)}</p>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="statement-grid reveal">
+        ${(c.stats||[]).map(s=>`<div><div class="stat-value">${esc(s.value)}</div><div class="stat-label">${esc(s.label)}</div></div>`).join('')}
       </div>`;
 
     document.getElementById('coursesBody').innerHTML=`
@@ -108,24 +123,25 @@
         <h2 class="contact-title">${esc(ct.title)}</h2>
         <p class="contact-desc">${esc(ct.desc)}</p>
         <dl class="contact-list">${lines.join('')}</dl>
+        <a href="consult.html" class="btn btn-quiet" style="margin-top:var(--s-6)">填写详细咨询表 ${SVG.arrow}</a>
       </div>
       <form class="form-card reveal" id="form" ${action?`action="${esc(action)}" method="POST"`:''}>
         <input type="hidden" name="_subject" value="家长咨询 - Joy Jia English">
         <input type="hidden" name="_captcha" value="false">
-        ${ready?'':'<input type="hidden" name="_note" value="邮箱待配置">' }
+        <input type="hidden" name="_template" value="table">
         <div class="form-row">
-          <div class="field"><label>家长称呼 *</label><input name="name" required maxlength="40" placeholder="怎么称呼您"></div>
-          <div class="field"><label>联系电话 *</label><input name="phone" required maxlength="60" placeholder="手机号 / 微信"></div>
+          <div class="field"><label>家长称呼 *</label><input name="家长称呼" required maxlength="40" placeholder="怎么称呼您"></div>
+          <div class="field"><label>联系电话 *</label><input name="联系电话" required maxlength="60" placeholder="手机号 / 微信"></div>
         </div>
         <div class="form-row">
-          <div class="field"><label>孩子年级</label><select name="grade"><option value="">请选择</option><option>小学</option><option>初中</option><option>高中</option></select></div>
-          <div class="field"><label>主要科目</label><select name="subject"><option value="">请选择</option><option>英语综合</option><option>语法</option><option>阅读</option><option>口语</option><option>单词词汇</option><option>应试冲刺</option></select></div>
+          <div class="field"><label>孩子年级</label><select name="年级"><option value="">请选择</option><option>小学</option><option>初中</option><option>高中</option></select></div>
+          <div class="field"><label>想补的科目</label><select name="科目"><option value="">请选择</option><option>英语综合</option><option>语法</option><option>阅读理解</option><option>口语/听力</option><option>单词词汇</option><option>写作</option><option>应试冲刺</option></select></div>
         </div>
         <div class="form-row">
-          <div class="field"><label>希望的上课方式</label><select name="mode"><option value="">请选择</option><option>线上授课</option><option>线下上门</option><option>都可以</option></select></div>
-          <div class="field"><label>心仪的老师</label><select name="teacher"><option value="">暂未决定</option>${(c.teachers||[]).map(t=>`<option>${esc(t.name)} · ${esc(t.cn)}</option>`).join('')}</select></div>
+          <div class="field"><label>上课方式</label><select name="上课方式"><option value="">请选择</option><option>线上授课</option><option>线下上门</option><option>都可以</option></select></div>
+          <div class="field"><label>心仪的老师</label><select name="心仪老师"><option value="">暂未决定</option>${(c.teachers||[]).map(t=>`<option>${esc(t.name)} · ${esc(t.cn)}</option>`).join('')}</select></div>
         </div>
-        <div class="field"><label>现在的情况 / 想达成的目标</label><textarea name="message" maxlength="800" placeholder="比如：目前成绩、薄弱的地方、希望达到什么目标、方便的上课时间……"></textarea></div>
+        <div class="field"><label>孩子现在的情况 / 想达成的目标</label><textarea name="补充说明" maxlength="800" placeholder="比如：目前成绩、薄弱的地方、希望达到什么目标、方便的上课时间……"></textarea></div>
         <p class="form-note">${esc(ct.formNote)}</p>
         <button type="submit" class="btn btn-primary" style="width:100%">发送咨询 ${SVG.arrow}</button>
         <div class="form-status" id="status"></div>
@@ -142,7 +158,7 @@
       <div class="footer-brand">${esc(c.brand.name)} <em>·</em> ${esc(c.brand.cn)}</div>
       <div class="footer-note">${esc(c.footer.note)}</div>`;
 
-    setupReveal();setupNav();
+    setupReveal();setupNav();setupTeacherNav();
   }
 
   function setupReveal(){
@@ -157,6 +173,22 @@
     window.addEventListener('scroll',onScroll,{passive:true});onScroll();
     document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
     document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+  }
+  function setupTeacherNav(){
+    const rail=document.querySelector('.faculty-rail');
+    const prev=document.getElementById('teacherPrev');
+    const next=document.getElementById('teacherNext');
+    if(!rail||!prev||!next)return;
+    const card=()=>rail.querySelector('.teacher');
+    const step=()=>card()?card().getBoundingClientRect().width+16:280;
+    next.addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
+    prev.addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
+    const update=()=>{
+      prev.disabled=rail.scrollLeft<=4;
+      next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4;
+    };
+    rail.addEventListener('scroll',update,{passive:true});
+    update();
   }
 
   fetch('content.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(render)

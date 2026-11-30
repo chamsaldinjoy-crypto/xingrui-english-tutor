@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Joy Jia English 家长咨询 — 填写孩子的学习情况，我们会尽快联系您。">
+<title>家长咨询 · Joy Jia English</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.consult-wrap{max-width:720px;margin:0 auto}
+.consult-head{text-align:center;margin-bottom:var(--s-8)}
+.consult-head .brand-mini{font-family:var(--font-serif);font-size:var(--t-xl);font-weight:600;margin-bottom:var(--s-6)}
+.consult-head .brand-mini em{font-style:normal;color:var(--primary)}
+.consult-head h1{font-family:var(--font-serif);font-size:clamp(34px,5vw,54px);line-height:1.2;letter-spacing:-.03em;font-weight:600}
+.consult-head p{margin-top:var(--s-4);color:var(--text-secondary);font-size:var(--t-lg)}
+.consult-card{background:var(--bg-raised);border:1px solid var(--line);border-radius:18px;padding:var(--s-8)}
+.section-label{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:var(--s-6) 0 var(--s-4);padding-top:var(--s-5);border-top:1px solid var(--line)}
+.section-label:first-child{margin-top:0;padding-top:0;border-top:none}
+.consult-foot{text-align:center;margin-top:var(--s-6);font-size:var(--t-sm);color:var(--text-muted)}
+.required-note{font-size:var(--t-xs);color:var(--text-muted);margin-bottom:var(--s-5)}
+@media(max-width:600px){.consult-card{padding:var(--s-6)}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="container nav-inner">
+  <a href="index.html" class="brand"><span class="brand-mark">JJ</span><span>Joy Jia English</span><span class="brand-cn">兴睿英语</span></a>
+  <a href="index.html" class="btn btn-quiet" style="padding:9px 18px">返回首页</a>
+</div></nav>
+
+<main style="padding:clamp(120px,16vh,160px) 0 var(--s-10)">
+  <div class="container consult-wrap">
+    <div class="consult-head">
+      <div class="brand-mini">Joy Jia <em>English</em></div>
+      <h1>聊聊孩子的学习</h1>
+      <p>填好下面的信息，我看到后会尽快联系您。第一次沟通不收费。</p>
+    </div>
+
+    <form class="consult-card" action="https://formsubmit.co/chamsaldinjoy@gmail.com" method="POST" id="consultForm">
+      <input type="hidden" name="_subject" value="家长咨询 · Joy Jia English">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <p class="required-note">带 * 的项为必填</p>
+
+      <div class="section-label">联系方式</div>
+      <div class="form-row">
+        <div class="field"><label>家长称呼 *</label><input name="家长称呼" required maxlength="40" placeholder="怎么称呼您"></div>
+        <div class="field"><label>联系电话 * （手机或微信）</label><input name="联系电话" required maxlength="60" placeholder="手机号 / 微信号"></div>
+      </div>
+
+      <div class="section-label">孩子的情况</div>
+      <div class="form-row">
+        <div class="field"><label>年级 *</label><select name="年级" required><option value="">请选择</option><option>小学一年级</option><option>小学二年级</option><option>小学三年级</option><option>小学四年级</option><option>小学五年级</option><option>小学六年级</option><option>初一</option><option>初二</option><option>初三</option><option>高一</option><option>高二</option><option>高三</option></select></div>
+        <div class="field"><label>想补的科目</label><select name="科目"><option value="">请选择</option><option>英语综合</option><option>语法</option><option>阅读理解</option><option>口语 / 听力</option><option>单词词汇</option><option>写作</option><option>应试冲刺</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>目前英语水平</label><select name="目前水平"><option value="">请选择</option><option>比较薄弱，需要补基础</option><option>中等，想稳步提高</option><option>较好，想冲刺高分</option><option>不确定，想先聊聊</option></select></div>
+        <div class="field"><label>最想解决的问题</label><input name="主要问题" maxlength="80" placeholder="如：单词记不住、阅读看不懂、不敢开口"></div>
+      </div>
+
+      <div class="section-label">上课偏好</div>
+      <div class="form-row">
+        <div class="field"><label>上课方式</label><select name="上课方式"><option value="">请选择</option><option>线上授课</option><option>线下上门</option><option>都可以，请推荐</option></select></div>
+        <div class="field"><label>心仪的老师</label><select name="心仪老师"><option value="">暂未决定</option><option>Joy Jia · 贾兴睿</option><option>Emma · 外教口语</option><option>Lin · 阅读专项</option><option>Chen · 语法专项</option><option>Daniel · 听说外教</option><option>Wang · 启蒙基础</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>方便的上课时间</label><input name="方便时间" maxlength="80" placeholder="如：周末下午、工作日晚间"></div>
+        <div class="field"><label>所在位置（线下上门用）</label><input name="所在位置" maxlength="80" placeholder="如：嘉祥县XX小区"></div>
+      </div>
+
+      <div class="section-label">补充说明</div>
+      <div class="field"><label>还有什么想告诉我的？</label><textarea name="补充说明" maxlength="1000" placeholder="比如：孩子目前成绩、学习目标、之前的学习经历、您的期望……"></textarea></div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:var(--s-4)">发送咨询</button>
+      <div class="form-status" id="status"></div>
+    </form>
+    <p class="consult-foot">您的信息只用于沟通课程，不会公开。也可以直接拨打 15554308113 联系。</p>
+  </div>
+</main>
+
+<footer class="footer"><div class="container">
+  <div class="footer-brand">Joy Jia English <em>·</em> 兴睿英语</div>
+  <div class="footer-note">小学 / 初中 / 高中英语 · 线上一对一 · 线下上门 · 嘉祥县</div>
+</div></footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>30);};
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>
