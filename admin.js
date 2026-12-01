@@ -63,10 +63,11 @@
     return `<div class="repeater-item"><button type="button" class="btn btn-danger del">删除</button><h4>${esc(label)} ${i+1}</h4>${inner}</div>`;
   }
   const TF=[{k:'glyph',l:'图标(laptop/pin)'},{k:'kicker',l:'名称'},{k:'title',l:'标题'},{k:'desc',l:'描述',a:1},{k:'tagsJoined',l:'标签（顿号分隔）'}];
-  const CHF=[{k:'badge',l:'标签'},{k:'name',l:'英文名'},{k:'cn',l:'中文名'},{k:'role',l:'身份(英文)'},{k:'photo',l:'照片',photo:1},{k:'detail',l:'简介',a:1},{k:'tagsJoined',l:'擅长（顿号分隔）'}];
+  const CHF=[{k:'badge',l:'标签'},{k:'name',l:'英文名'},{k:'cn',l:'中文名'},{k:'role',l:'身份(英文)'},{k:'photo',l:'大头照',photo:1},{k:'detail',l:'简介',a:1},{k:'tagsJoined',l:'擅长（顿号分隔）'},{k:'certsJoined',l:'证书图片（用顿号分隔多个路径）'}];
   const COF=[{k:'num',l:'编号'},{k:'title',l:'标题'},{k:'desc',l:'说明',a:1}];
 
   function buildEditor(c){
+    (c.teachers||[]).forEach(t=>{if(t.certsJoined===undefined)t.certsJoined=(t.certificates||[]).join('、');});
     $('editor').innerHTML=`
       <div class="card"><h3>品牌</h3>
         <div class="grid3">${fT('英文名','brand.name',c.brand.name)}${fT('中文名','brand.cn',c.brand.cn)}${fT('标志字母','brand.mark',c.brand.mark)}</div>
@@ -111,7 +112,7 @@
     $('editor').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
       const path=b.getAttribute('data-add'),kind=b.getAttribute('data-tpl'),box=b.closest('.repeater');
       const idx=box.querySelectorAll('.repeater-item').length;
-      const tpl=kind==='mode'?{glyph:'laptop',kicker:'新方式',title:'标题',desc:'描述',tagsJoined:'标签一、标签二'}:kind==='teacher'?{badge:'国内教师',name:'New',cn:'新老师',role:'Tutor',photo:'',detail:'介绍',tagsJoined:'擅长一、擅长二'}:{num:'05',title:'新课程',desc:'说明'};
+      const tpl=kind==='mode'?{glyph:'laptop',kicker:'新方式',title:'标题',desc:'描述',tagsJoined:'标签一、标签二'}:kind==='teacher'?{badge:'国内教师',name:'New',cn:'新老师',role:'Tutor',photo:'',detail:'介绍',tagsJoined:'擅长一、擅长二',certsJoined:''}:{num:'05',title:'新课程',desc:'说明'};
       const fields=kind==='mode'?TF:kind==='teacher'?CHF:COF;
       const div=document.createElement('div');div.className='repeater-item';
       div.innerHTML=`<button type="button" class="btn btn-danger del">删除</button><h4>${kind==='mode'?'方式':kind==='teacher'?'老师':'课程'} ${idx+1}</h4>`+fields.map(fd=>{
@@ -131,7 +132,10 @@
       const box=$('editor').querySelector(`[data-repeater="${k}"]`);if(!box)return;const arr=[];
       box.querySelectorAll('.repeater-item').forEach(it=>{const o={};it.querySelectorAll('[data-path]').forEach(el=>{o[el.getAttribute('data-path').split('.').pop()]=el.value;});arr.push(o);});c[k]=arr;
     });
-    (c.teachers||[]).forEach(x=>{if(x.tagsJoined!==undefined){x.tags=split(x.tagsJoined);delete x.tagsJoined;}});
+    (c.teachers||[]).forEach(x=>{
+      if(x.tagsJoined!==undefined){x.tags=split(x.tagsJoined);delete x.tagsJoined;}
+      if(x.certsJoined!==undefined){x.certificates=split(x.certsJoined);delete x.certsJoined;}
+    });
     (c.modes||[]).forEach(x=>{if(x.tagsJoined!==undefined){x.tags=split(x.tagsJoined);delete x.tagsJoined;}});
     return c;
   }

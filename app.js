@@ -60,7 +60,8 @@
       <div class="faculty-rail reveal">
         ${(c.teachers||[]).map((t,i)=>{
           const photo=t.photo?`<img class="teacher-photo" src="${esc(t.photo)}" alt="${esc(t.name)}">`:`<div class="teacher-initial g${(i%6)+1}">${esc((t.name||'?').charAt(0))}</div>`;
-          return `<article class="teacher">
+          const certs=(t.certificates||[]).length?`<div class="teacher-certs">${t.certificates.map(cp=>`<img src="${esc(cp)}" alt="证书">`).join('')}</div>`:'';
+          return `<article class="teacher${i===0?' is-active':''}" data-index="${i}" tabindex="0">
             <div class="teacher-media">${photo}<div class="teacher-veil"></div>
               <span class="teacher-badge">${esc(t.badge)}</span>
               <div class="teacher-copy">
@@ -68,13 +69,14 @@
                 <div class="teacher-role">${esc(t.role)} · ${esc(t.cn)}</div>
                 <div class="teacher-detail">${esc(t.detail)}</div>
                 <div class="teacher-tags">${(t.tags||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+                ${certs}
               </div>
             </div>
           </article>`;
         }).join('')}
       </div>
       <div class="faculty-controls">
-        <span class="faculty-tip">${esc(c.facultyTip)}</span>
+        <span class="faculty-tip" id="facultyTip">${esc(c.facultyTip)}</span>
         <div class="teacher-nav">
           <button class="prev" id="teacherPrev" aria-label="上一位老师">${SVG.arrow}</button>
           <button class="next" id="teacherNext" aria-label="下一位老师">${SVG.arrow}</button>
@@ -129,6 +131,7 @@
         <input type="hidden" name="_subject" value="家长咨询 - Joy Jia English">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://xingrui-english-tutor.pages.dev/thankyou.html">
         <div class="form-row">
           <div class="field"><label>家长称呼 *</label><input name="家长称呼" required maxlength="40" placeholder="怎么称呼您"></div>
           <div class="field"><label>联系电话 *</label><input name="联系电话" required maxlength="60" placeholder="手机号 / 微信"></div>
@@ -179,16 +182,45 @@
     const prev=document.getElementById('teacherPrev');
     const next=document.getElementById('teacherNext');
     if(!rail||!prev||!next)return;
-    const card=()=>rail.querySelector('.teacher');
-    const step=()=>card()?card().getBoundingClientRect().width+16:280;
-    next.addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
-    prev.addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
-    const update=()=>{
-      prev.disabled=rail.scrollLeft<=4;
-      next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4;
+    const tip=document.getElementById('facultyTip');
+    if(tip && (window.matchMedia('(hover: none)').matches || window.innerWidth<=600)){
+      tip.textContent='点击卡片查看介绍，左右滑动浏览老师';
+    }
+    const cards=[...rail.querySelectorAll('.teacher')];
+    const step=()=>{
+      const c=cards[0];
+      if(!c)return 280;
+      const cs=getComputedStyle(c);
+      return parseFloat(cs.flexBasis)+parseFloat(getComputedStyle(rail).columnGap||cs.gap||16);
     };
-    rail.addEventListener('scroll',update,{passive:true});
-    update();
+    let current=0;
+    const activate=i=>{
+      current=Math.max(0,Math.min(cards.length-1,i));
+      cards.forEach((c,k)=>c.classList.toggle('is-active',k===current));
+      const c=cards[current];
+      if(c){
+        const target=c.offsetLeft-(rail.clientWidth-c.offsetWidth)/2;
+        rail.scrollTo({left:Math.max(0,target),behavior:'smooth'});
+      }
+    };
+    next.addEventListener('click',()=>activate(current+1));
+    prev.addEventListener('click',()=>activate(current-1));
+    cards.forEach((c,i)=>{
+      c.addEventListener('click',()=>activate(i));
+      c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(i);}});
+    });
+    // touch swipe: activate nearest card after scroll settles
+    let t;
+    rail.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{
+      const center=rail.scrollLeft+rail.clientWidth/2;
+      let best=0,dist=Infinity;
+      cards.forEach((c,i)=>{const mid=c.offsetLeft+c.offsetWidth/2,d=Math.abs(mid-center);if(d<dist){dist=d;best=i;}});
+      cards.forEach((c,k)=>c.classList.toggle('is-active',k===best));
+      current=best;
+      prev.disabled=current<=0;
+      next.disabled=current>=cards.length-1;
+    },140);},{passive:true});
+    activate(0);
   }
 
   fetch('content.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(render)

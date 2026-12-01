@@ -73,12 +73,12 @@ section.alt{background:var(--bg-sand)}
 .mode-tags{margin-top:auto;padding-top:var(--s-6);display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
 .mode-tags span{font-size:var(--t-xs);padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--text-secondary);background:var(--bg)}
 
-/* ============ faculty — GTA-style rail, hover expands ============ */
-.faculty-rail{display:flex;gap:var(--s-4);overflow-x:auto;padding:var(--s-5) 4px var(--s-7);scroll-snap-type:x mandatory;scrollbar-width:none}
+/* ============ faculty — smooth rail, hover/focus expands ============ */
+.faculty-rail{display:flex;gap:var(--s-4);overflow-x:auto;padding:var(--s-5) 4px var(--s-7);scroll-snap-type:x proximity;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior-x:contain}
 .faculty-rail::-webkit-scrollbar{display:none}
-.teacher{flex:0 0 260px;scroll-snap-align:center;position:relative;transition:flex-basis .55s var(--ease-out),transform .55s var(--ease-out),opacity .4s}
-.faculty-rail:hover .teacher{opacity:.5}
-.faculty-rail:hover .teacher:hover{opacity:1;flex-basis:400px;transform:translateY(-8px);z-index:3}
+.teacher{flex:0 0 260px;scroll-snap-align:center;position:relative;transition:transform .3s var(--ease-out),opacity .25s;will-change:transform}
+.faculty-rail:hover .teacher{opacity:.55}
+.faculty-rail:hover .teacher:hover,.teacher:focus-within{opacity:1;transform:translateY(-6px);z-index:3}
 .teacher-media{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--p-sand);border:1px solid var(--line)}
 .teacher:hover .teacher-media{box-shadow:0 20px 50px rgba(20,37,31,.16);border-color:var(--primary)}
 .teacher-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out)}
@@ -95,12 +95,14 @@ section.alt{background:var(--bg-sand)}
 .teacher-copy{position:absolute;left:20px;right:20px;bottom:18px;color:#fff}
 .teacher-name{font-size:22px;font-weight:600;letter-spacing:-.01em}
 .teacher-role{font-size:12px;color:rgba(255,255,255,.8);margin-top:2px}
-.teacher-detail,.teacher-tags{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease-out),opacity .45s,margin-top .45s}
-.teacher:hover .teacher-detail{max-height:110px;opacity:1;margin-top:10px}
-.teacher:hover .teacher-tags{max-height:60px;opacity:1;margin-top:10px}
+.teacher-detail,.teacher-tags{max-height:0;opacity:0;overflow:hidden;transition:max-height .35s var(--ease-out),opacity .3s,margin-top .3s}
+.teacher:hover .teacher-detail,.teacher.is-active .teacher-detail{max-height:140px;opacity:1;margin-top:10px}
+.teacher:hover .teacher-tags,.teacher.is-active .teacher-tags{max-height:60px;opacity:1;margin-top:10px}
 .teacher-detail{font-size:13px;line-height:1.65;color:rgba(255,255,255,.92)}
 .teacher-tags{display:flex;gap:6px;flex-wrap:wrap}
 .teacher-tags span{font-size:10px;padding:4px 9px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff}
+.teacher-certs{display:flex;gap:6px;margin-top:10px;max-height:64px;overflow:hidden}
+.teacher-certs img{height:56px;width:auto;max-width:74px;object-fit:cover;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:#fff}
 .faculty-controls{display:flex;align-items:center;gap:14px;margin-top:var(--s-5)}
 .faculty-tip{font-size:var(--t-sm);color:var(--text-muted)}
 .teacher-nav{display:flex;gap:8px;margin-left:auto}
@@ -184,9 +186,25 @@ section.alt{background:var(--bg-sand)}
   .course-go{grid-column:3;grid-row:1}
 }
 @media(max-width:600px){
-  .hero h1{font-size:42px;white-space:normal}
+  :root{--s-10:72px}
+  .hero{padding-top:96px}
+  .hero h1{font-size:38px;white-space:normal;line-height:1.25}
+  .hero-art{width:200px;height:200px;max-width:200px;margin:-10px auto 0;opacity:.85}
+  .hero-art .letter{font-size:110px}
+  .hero-note{gap:10px 16px}
   .form-row{grid-template-columns:1fr;gap:0}
   .statement-grid{grid-template-columns:1fr 1fr}
-  .teacher{flex-basis:230px}
-  .faculty-rail:hover .teacher:hover{flex-basis:330px}
+  .manifesto{grid-template-columns:1fr;gap:var(--s-4)}
+  .manifesto-mark{font-size:72px}
+  .manifesto-body{padding-left:var(--s-5)}
+  .manifesto-lead{font-size:30px;max-width:none}
+  .faculty-rail:hover .teacher{opacity:1}
+  .teacher{flex-basis:78vw;max-width:320px}
+  .teacher-detail,.teacher-tags{max-height:none;opacity:1;margin-top:8px}
+  .teacher-copy{bottom:14px;left:16px;right:16px}
+  .teacher-name{font-size:20px}
+  .course-row{grid-template-columns:36px 1fr auto;gap:10px}
+  .course-row h3{font-size:20px}
+  .contact-title{font-size:36px}
+  .consult-card{padding:var(--s-6)}
 }
