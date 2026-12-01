@@ -8,7 +8,7 @@
   "hero": {
     "titleLine1": "让英语，",
     "titleLine2": "成为你的<em>底气</em>。",
-    "lede": "从小学到高中，一对一英语辅导。线上与线下都可以，先弄懂你卡在哪里，再一起把它学好。",
+    "lede": "从小学到高中，一对一英语辅导。口语实战派——先让孩子敢开口说，再把校内成绩稳住。线上、线下都可以。",
     "primaryCta": "家长咨询",
     "secondaryCta": "认识老师",
     "note1": "一对一专属辅导",
@@ -52,14 +52,20 @@
       "name": "Joy Jia",
       "cn": "贾兴睿",
       "role": "Founding Tutor",
-      "photo": "",
-      "detail": "英语四六级、外研社演讲比赛经历。擅长把复杂知识点讲简单，先找到卡点再针对性补。",
+      "photo": "assets/photos/speech-scene.webp",
+      "detail": "英语六级490分、四级464分；2025外研社·国才杯山东赛区高职组演讲金奖、中国教育电视台·外研社杯职场英语挑战赛一等奖。口语实战派，让孩子敢开口，也把校内成绩稳住。",
       "tags": [
-        "中高考",
-        "语法词汇",
-        "应试提分"
+        "外研社演讲金奖",
+        "职场英语一等奖",
+        "CET-6 490",
+        "口语实战派"
       ],
-      "certificates": []
+      "certificates": [
+        "assets/photos/award-gold.webp",
+        "assets/photos/award-first.webp",
+        "assets/photos/cet6.webp",
+        "assets/photos/cet4.webp"
+      ]
     },
     {
       "badge": "外教 · 口语",
@@ -189,5 +195,75 @@
   },
   "footer": {
     "note": "小学 / 初中 / 高中英语 · 线上一对一 · 线下上门 · 嘉祥县"
+  },
+  "about": {
+    "eyebrow": "我怎么教",
+    "paragraphs": [
+      "口语突破：用情景对话、实战演练，帮孩子从\"不敢张嘴\"到\"敢说会说\"。",
+      "校内同步：课文、作业、考前冲刺一起抓，家长省心。",
+      "线上线下：线下我去你家（就在咱们小区），线上我带外教朋友一起练。适合小学到初中，可延伸到高中基础。"
+    ],
+    "badges": [
+      "口语实战派",
+      "校内同步",
+      "线上线下均可",
+      "外研社演讲金奖",
+      "CET-6 490",
+      "CET-4 464"
+    ]
+  },
+  "credentials": {
+    "title": "说得好，也考得好",
+    "desc": "英语能力不是自说自话——这些是我自己拿到手的成绩。",
+    "items": [
+      {
+        "label": "外研社·国才杯 演讲",
+        "value": "山东赛区高职组 金奖",
+        "year": "2025",
+        "type": "speech"
+      },
+      {
+        "label": "外研社杯 职场英语挑战赛",
+        "value": "演讲大赛 一等奖",
+        "year": "2025",
+        "type": "speech"
+      },
+      {
+        "label": "大学英语六级 CET-6",
+        "value": "490 分",
+        "year": "",
+        "type": "exam"
+      },
+      {
+        "label": "大学英语四级 CET-4",
+        "value": "464 分",
+        "year": "",
+        "type": "exam"
+      }
+    ],
+    "galleryTitle": "赛场与证书",
+    "gallery": [
+      {
+        "src": "assets/photos/speech-scene.webp",
+        "caption": "2025 外研社·国才杯 演讲现场"
+      },
+      {
+        "src": "assets/photos/award-gold.webp",
+        "caption": "山东赛区高职组演讲 金奖证书"
+      },
+      {
+        "src": "assets/photos/award-first.webp",
+        "caption": "职场英语挑战赛 一等奖证书"
+      },
+      {
+        "src": "assets/photos/cet6.webp",
+        "caption": "大学英语六级 490 分"
+      },
+      {
+        "src": "assets/photos/cet4.webp",
+        "caption": "大学英语四级 464 分"
+      }
+    ],
+    "philosophy": "让英语从卷子上走下来，变成孩子嘴里的话。"
   }
 }

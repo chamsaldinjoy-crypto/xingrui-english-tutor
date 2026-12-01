@@ -29,9 +29,11 @@
           <span>${SVG.check}${esc(h.note3)}</span>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="ring"></div><div class="frame"></div><div class="frame2"></div>
-        <div class="letter">J</div>
+      <div class="hero-art">
+        <div class="frame"></div>
+        <div class="photo"><img src="assets/photos/hero-online.webp" alt="在线英语学习场景"></div>
+        <div class="badge-float"><b>1:1</b><small>专属辅导</small></div>
+        <div class="caption"><span class="dot"></span><span><b>真实场景，真实提升</b><small>线上线下均可 · 小学到高中</small></span></div>
       </div>`;
 
     document.getElementById('modesBody').innerHTML=`
@@ -99,6 +101,33 @@
         ${(c.stats||[]).map(s=>`<div><div class="stat-value">${esc(s.value)}</div><div class="stat-label">${esc(s.label)}</div></div>`).join('')}
       </div>`;
 
+    // credentials
+    const cr=c.credentials;
+    if(cr){
+      document.getElementById('credentialsBody').innerHTML=`
+        <div class="cred-head reveal">
+          <h2 class="sec-title">${esc(cr.title)}</h2>
+          <p class="sec-desc">${esc(cr.desc)}</p>
+        </div>
+        <div class="cred-grid reveal">
+          ${(cr.items||[]).map(x=>`
+            <div class="cred-item">
+              <div class="cred-label">${esc(x.label)}</div>
+              <div class="cred-value">${esc(x.value)}</div>
+              ${x.year?`<span class="cred-year">${esc(x.year)}</span>`:''}
+            </div>`).join('')}
+        </div>
+        <h3 class="cred-gallery-title reveal">${esc(cr.galleryTitle)}</h3>
+        <div class="cred-gallery reveal">
+          ${(cr.gallery||[]).map(x=>`
+            <div class="cred-shot" data-src="${esc(x.src)}" data-cap="${esc(x.caption)}">
+              <img src="${esc(x.src)}" alt="${esc(x.caption)}" loading="lazy">
+              <span>${esc(x.caption)}</span>
+            </div>`).join('')}
+        </div>
+        <p class="cred-philosophy reveal">${esc(cr.philosophy)}</p>`;
+    }
+
     document.getElementById('coursesBody').innerHTML=`
       <div class="section-top reveal"><h2 class="sec-title">${esc(c.coursesTitle)}</h2></div>
       <div class="course-list">
@@ -161,7 +190,7 @@
       <div class="footer-brand">${esc(c.brand.name)} <em>·</em> ${esc(c.brand.cn)}</div>
       <div class="footer-note">${esc(c.footer.note)}</div>`;
 
-    setupReveal();setupNav();setupTeacherNav();
+    setupReveal();setupNav();setupTeacherNav();setupLightbox();setupTeacherModal(c);
   }
 
   function setupReveal(){
@@ -206,8 +235,9 @@
     next.addEventListener('click',()=>activate(current+1));
     prev.addEventListener('click',()=>activate(current-1));
     cards.forEach((c,i)=>{
-      c.addEventListener('click',()=>activate(i));
-      c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(i);}});
+      c.style.cursor='pointer';
+      c.addEventListener('click',()=>{activate(i);if(typeof window.openTeacher==='function')window.openTeacher(i);});
+      c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(i);if(typeof window.openTeacher==='function')window.openTeacher(i);}});
     });
     // touch swipe: activate nearest card after scroll settles
     let t;
@@ -221,6 +251,63 @@
       next.disabled=current>=cards.length-1;
     },140);},{passive:true});
     activate(0);
+  }
+
+  function setupLightbox(){
+    if(document.getElementById('lightbox'))return;
+    const box=document.createElement('div');
+    box.className='lightbox';box.id='lightbox';
+    box.innerHTML='<button class="lb-close" aria-label="关闭">×</button><img><div class="lb-cap"></div>';
+    document.body.appendChild(box);
+    box.querySelector('.lb-close').onclick=()=>box.classList.remove('open');
+    box.onclick=e=>{if(e.target===box)box.classList.remove('open');};
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')box.classList.remove('open');});
+    window.openLightbox=(src,cap)=>{
+      box.querySelector('img').src=src;
+      box.querySelector('.lb-cap').textContent=cap||'';
+      box.classList.add('open');
+    };
+    document.querySelectorAll('.cred-shot').forEach(el=>{
+      el.onclick=()=>window.openLightbox(el.getAttribute('data-src'),el.getAttribute('data-cap'));
+    });
+  }
+
+  function setupTeacherModal(c){
+    if(document.getElementById('teacherModal'))return;
+    const box=document.createElement('div');
+    box.className='teacher-modal';box.id='teacherModal';
+    box.innerHTML='<div class="tm-card"><button class="tm-close" aria-label="关闭">×</button><div id="tmInner"></div></div>';
+    document.body.appendChild(box);
+    const close=()=>box.classList.remove('open');
+    box.querySelector('.tm-close').onclick=close;
+    box.onclick=e=>{if(e.target===box)close();};
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+    window.openTeacher=i=>{
+      const t=(c.teachers||[])[i];if(!t)return;
+      const photo=t.photo?`<img src="${esc(t.photo)}" alt="${esc(t.name)}">`:esc((t.name||'?').charAt(0));
+      const certs=(t.certificates||[]).length?`
+        <div class="tm-certs"><h4>资质证书</h4><div class="tm-certs-row">
+          ${t.certificates.map(cp=>`<img src="${esc(cp)}" alt="证书" data-cert="${esc(cp)}">`).join('')}
+        </div></div>`:'';
+      document.getElementById('tmInner').innerHTML=`
+        <div class="tm-top">
+          <div class="tm-photo">${photo}</div>
+          <div>
+            <h3>${esc(t.name)}</h3>
+            <div class="tm-role">${esc(t.role)} · ${esc(t.cn)}</div>
+            <span class="tm-badge">${esc(t.badge)}</span>
+            <div class="tm-detail">${esc(t.detail)}</div>
+            <div class="tm-tags">${(t.tags||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+          </div>
+        </div>
+        ${certs}
+        <a href="consult.html" class="btn btn-primary tm-cta">咨询 ${esc(t.name)} 的课程</a>`;
+      box.classList.add('open');
+      box.querySelectorAll('[data-cert]').forEach(img=>{
+        img.style.cursor='pointer';
+        img.onclick=()=>window.openLightbox(img.getAttribute('data-cert'),'资质证书');
+      });
+    };
   }
 
   fetch('content.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(render)
