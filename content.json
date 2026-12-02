@@ -52,7 +52,7 @@
       "name": "Joy Jia",
       "cn": "贾兴睿",
       "role": "Founding Tutor",
-      "photo": "assets/photos/speech-scene.webp",
+      "photo": "speech-scene.webp",
       "detail": "英语六级490分、四级464分；2025外研社·国才杯山东赛区高职组演讲金奖、中国教育电视台·外研社杯职场英语挑战赛一等奖。口语实战派，让孩子敢开口，也把校内成绩稳住。",
       "tags": [
         "外研社演讲金奖",
@@ -61,10 +61,10 @@
         "口语实战派"
       ],
       "certificates": [
-        "assets/photos/award-gold.webp",
-        "assets/photos/award-first.webp",
-        "assets/photos/cet6.webp",
-        "assets/photos/cet4.webp"
+        "award-gold.webp",
+        "award-first.webp",
+        "cet6.webp",
+        "cet4.webp"
       ]
     },
     {
@@ -244,23 +244,23 @@
     "galleryTitle": "赛场与证书",
     "gallery": [
       {
-        "src": "assets/photos/speech-scene.webp",
+        "src": "speech-scene.webp",
         "caption": "2025 外研社·国才杯 演讲现场"
       },
       {
-        "src": "assets/photos/award-gold.webp",
+        "src": "award-gold.webp",
         "caption": "山东赛区高职组演讲 金奖证书"
       },
       {
-        "src": "assets/photos/award-first.webp",
+        "src": "award-first.webp",
         "caption": "职场英语挑战赛 一等奖证书"
       },
       {
-        "src": "assets/photos/cet6.webp",
+        "src": "cet6.webp",
         "caption": "大学英语六级 490 分"
       },
       {
-        "src": "assets/photos/cet4.webp",
+        "src": "cet4.webp",
         "caption": "大学英语四级 464 分"
       }
     ],

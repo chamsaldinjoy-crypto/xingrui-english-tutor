@@ -31,7 +31,7 @@
       </div>
       <div class="hero-art">
         <div class="frame"></div>
-        <div class="photo"><img src="assets/photos/hero-online.webp" alt="在线英语学习场景"></div>
+        <div class="photo"><img src="hero-online.webp" alt="在线英语学习场景"></div>
         <div class="badge-float"><b>1:1</b><small>专属辅导</small></div>
         <div class="caption"><span class="dot"></span><span><b>真实场景，真实提升</b><small>线上线下均可 · 小学到高中</small></span></div>
       </div>`;
