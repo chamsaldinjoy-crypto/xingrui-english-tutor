@@ -1,9 +1,15 @@
 (function(){
   const SVG={
     arrow:'<svg viewBox="0 0 24 24"><path d="M5 19L19 5M8 5h11v11"/></svg>',
+    award:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-2.5L17 21l-1.5-8.5"/></svg>',
     laptop:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',
     pin:'<svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-    check:'<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>'
+    check:'<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>',
+    target:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+    heart:'<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>',
+    chart:'<svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg>',
+    calendar:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>'
   };
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const inlineEm=s=>esc(s).replace(/&lt;em&gt;(.*?)&lt;\/em&gt;/g,'<em>$1</em>');
@@ -128,6 +134,72 @@
         <p class="cred-philosophy reveal">${esc(cr.philosophy)}</p>`;
     }
 
+    // advantages
+    if(c.advantages){
+      document.getElementById('advantagesBody').innerHTML=`
+        <div class="sec-head reveal"><h2 class="sec-title">${esc(c.advantages.title)}</h2><p class="sec-desc">${esc(c.advantages.desc)}</p></div>
+        <div class="adv-grid">
+          ${(c.advantages.items||[]).map((a,i)=>`
+            <div class="adv-item reveal">
+              <span class="adv-num">0${i+1}</span>
+              <div class="adv-icon">${SVG[a.icon]||SVG.target}</div>
+              <h3>${esc(a.title)}</h3>
+              <p>${esc(a.desc)}</p>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    // process
+    if(c.process){
+      document.getElementById('processBody').innerHTML=`
+        <div class="sec-head reveal"><h2 class="sec-title">${esc(c.process.title)}</h2><p class="sec-desc">${esc(c.process.desc)}</p></div>
+        <div class="process-grid">
+          ${(c.process.steps||[]).map(s=>`
+            <div class="process-step reveal">
+              <span class="process-dot"></span>
+              <div class="process-num">${esc(s.num)}</div>
+              <h3>${esc(s.title)}</h3>
+              <p>${esc(s.desc)}</p>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    // quotes (cinematic)
+    if(c.quotes){
+      const qs=c.quotes.items||[];
+      document.getElementById('quotesBody').innerHTML=`
+        <div class="quotes-head reveal">
+          <h2 class="sec-title">${esc(c.quotes.title)}</h2>
+          <p class="sec-desc">${esc(c.quotes.subtitle)}</p>
+        </div>
+        <div class="quote-stage reveal">
+          <div class="quote-slides">
+            ${qs.map((q,i)=>`
+              <div class="quote-slide${i===0?' active':''}" data-i="${i}">
+                <img class="bg" src="${esc(q.photo)}" alt="${esc(q.name)}">
+                <div class="veil"></div>
+                <div class="quote-content">
+                  <div class="quote-mark">“</div>
+                  <div class="quote-en">${esc(q.quote)}</div>
+                  <div class="quote-cn">${esc(q.quoteCn)}</div>
+                  <div class="quote-person">
+                    <img class="quote-avatar" src="${esc(q.photo)}" alt="">
+                    <div><div class="quote-name">${esc(q.name)} · ${esc(q.nameCn)}</div><div class="quote-role">${esc(q.role)}</div></div>
+                  </div>
+                </div>
+              </div>`).join('')}
+          </div>
+          <div class="quote-dots">
+            ${qs.map((_,i)=>`<button class="${i===0?'on':''}" data-dot="${i}" aria-label="第${i+1}位"></button>`).join('')}
+          </div>
+          <div class="quote-controls">
+            <button class="prev-q" aria-label="上一位">${SVG.arrow}</button>
+            <span class="quote-count">01 / ${String(qs.length).padStart(2,'0')}</span>
+            <button class="next-q" aria-label="下一位">${SVG.arrow}</button>
+          </div>
+        </div>`;
+    }
+
     document.getElementById('coursesBody').innerHTML=`
       <div class="section-top reveal"><h2 class="sec-title">${esc(c.coursesTitle)}</h2></div>
       <div class="course-list">
@@ -191,6 +263,7 @@
       <div class="footer-note">${esc(c.footer.note)}</div>`;
 
     setupReveal();setupNav();setupTeacherNav();setupLightbox();setupTeacherModal(c);
+    setupQuotes();setupScrollEffects();
   }
 
   function setupReveal(){
@@ -310,6 +383,67 @@
     };
   }
 
+  function setupQuotes(){
+    const stage=document.querySelector('.quote-stage');
+    if(!stage)return;
+    const slides=[...stage.querySelectorAll('.quote-slide')];
+    const dots=[...stage.querySelectorAll('[data-dot]')];
+    const count=stage.querySelector('.quote-count');
+    if(!slides.length)return;
+    let idx=0,timer=null;
+    const show=i=>{
+      idx=(i+slides.length)%slides.length;
+      slides.forEach((s,k)=>s.classList.toggle('active',k===idx));
+      dots.forEach((d,k)=>d.classList.toggle('on',k===idx));
+      if(count)count.textContent=String(idx+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+    };
+    const play=()=>{clearInterval(timer);timer=setInterval(()=>show(idx+1),6000);};
+    stage.querySelector('.next-q')?.addEventListener('click',()=>{show(idx+1);play();});
+    stage.querySelector('.prev-q')?.addEventListener('click',()=>{show(idx-1);play();});
+    dots.forEach((d,k)=>d.addEventListener('click',()=>{show(k);play();}));
+    // pause when out of view
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(es=>{
+        es.forEach(e=>{if(e.isIntersecting)play();else clearInterval(timer);});
+      },{threshold:.3}).observe(stage);
+    } else play();
+  }
+
+  function setupScrollEffects(){
+    // progress bar
+    if(!document.getElementById('scrollProgress')){
+      const bar=document.createElement('div');
+      bar.id='scrollProgress';
+      bar.style.cssText='position:fixed;top:0;left:0;height:3px;background:var(--primary);z-index:150;width:0;transition:width .1s linear';
+      document.body.appendChild(bar);
+      const nav=document.getElementById('nav');
+      const onScroll=()=>{
+        const h=document.documentElement.scrollHeight-window.innerHeight;
+        bar.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+      };
+      window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+    }
+    // process dots light up
+    const steps=[...document.querySelectorAll('.process-step')];
+    if(steps.length && 'IntersectionObserver' in window){
+      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.4});
+      steps.forEach(s=>io.observe(s));
+    }
+    // hero parallax on scroll
+    const art=document.querySelector('.hero-art');
+    if(art){
+      let ticking=false;
+      window.addEventListener('scroll',()=>{
+        if(ticking)return;ticking=true;
+        requestAnimationFrame(()=>{
+          const y=window.scrollY;
+          if(y<window.innerHeight)art.style.transform='translateY('+(y*0.12)+'px)';
+          ticking=false;
+        });
+      },{passive:true});
+    }
+  }
+
   fetch('content.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(render)
-    .catch(()=>{document.body.innerHTML='<div style="padding:80px 20px;text-align:center;font-family:sans-serif"><h2>内容加载失败</h2><p>请确认 content.json 与页面在同一目录。</p></div>';});
+    .catch((err)=>{console.error('RENDER_ERROR',err);document.body.innerHTML='<div style="padding:80px 20px;text-align:center;font-family:sans-serif"><h2>内容加载失败</h2><p>请确认 content.json 与页面在同一目录。</p></div>';});
 })();

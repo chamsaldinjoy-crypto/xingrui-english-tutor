@@ -265,5 +265,121 @@
       }
     ],
     "philosophy": "让英语从卷子上走下来，变成孩子嘴里的话。"
+  },
+  "quotes": {
+    "title": "那些走得更远的人，都做过同一件事",
+    "subtitle": "保持好奇，持续学习。送给每一个正在努力进步的你。",
+    "items": [
+      {
+        "name": "Albert Einstein",
+        "nameCn": "阿尔伯特·爱因斯坦",
+        "role": "物理学家 · 诺贝尔奖得主",
+        "quote": "I have no special talent. I am only passionately curious.",
+        "quoteCn": "我没有什么特别的才能，我只是保持了强烈的好奇心。",
+        "photo": "einstein.webp"
+      },
+      {
+        "name": "Marie Curie",
+        "nameCn": "玛丽·居里",
+        "role": "科学家 · 两获诺贝尔奖",
+        "quote": "Nothing in life is to be feared, it is only to be understood.",
+        "quoteCn": "生活中没有什么可怕的东西，只有需要理解的东西。",
+        "photo": "curie.webp"
+      },
+      {
+        "name": "Benjamin Franklin",
+        "nameCn": "本杰明·富兰克林",
+        "role": "思想家 · 作家",
+        "quote": "An investment in knowledge pays the best interest.",
+        "quoteCn": "对知识的投资，回报率最高。",
+        "photo": "franklin.webp"
+      },
+      {
+        "name": "William Shakespeare",
+        "nameCn": "威廉·莎士比亚",
+        "role": "文学巨匠",
+        "quote": "Knowledge is the wing wherewith we fly to heaven.",
+        "quoteCn": "知识是帮助我们飞向天堂的翅膀。",
+        "photo": "shakespeare.webp"
+      },
+      {
+        "name": "Charles Darwin",
+        "nameCn": "查尔斯·达尔文",
+        "role": "博物学家 · 进化论奠基人",
+        "quote": "It is not the strongest of the species that survive, but the one most responsive to change.",
+        "quoteCn": "能生存下来的不是最强的物种，而是最能适应变化的。",
+        "photo": "darwin.webp"
+      },
+      {
+        "name": "Leonardo da Vinci",
+        "nameCn": "列奥纳多·达·芬奇",
+        "role": "艺术家 · 博学家",
+        "quote": "Learning never exhausts the mind.",
+        "quoteCn": "学习永远不会使头脑疲惫。",
+        "photo": "leonardo.webp"
+      }
+    ]
+  },
+  "advantages": {
+    "title": "为什么家长选择我",
+    "desc": "不只教英语，更在意孩子愿不愿意开口、能不能坚持。",
+    "items": [
+      {
+        "icon": "target",
+        "title": "先找问题，再动手",
+        "desc": "每个孩子卡住的地方不一样。先聊清楚薄弱点，再定计划，不做无效的重复练习。"
+      },
+      {
+        "icon": "heart",
+        "title": "真的在意开口",
+        "desc": "我自己拿过演讲比赛的奖，知道\"不敢说\"是怎么回事。情景对话 + 实战演练，让孩子敢张嘴。"
+      },
+      {
+        "icon": "chart",
+        "title": "校内成绩不落下",
+        "desc": "课文、作业、考前冲刺一起抓。口语和分数不是二选一，两条线都能顾上。"
+      },
+      {
+        "icon": "calendar",
+        "title": "时间地点都灵活",
+        "desc": "线上随时约，线下可上门（就在嘉祥本地）。时间可以商量，不容易半途而废。"
+      },
+      {
+        "icon": "globe",
+        "title": "外教一起练",
+        "desc": "线上课程有外教朋友加入，地道发音和真实语感，不只是背单词。"
+      },
+      {
+        "icon": "award",
+        "title": "成绩看得见",
+        "desc": "四六级、演讲金奖和一等奖都是自己考的。水平不是嘴上说的，是拿出来的。"
+      }
+    ]
+  },
+  "process": {
+    "title": "从第一次沟通开始",
+    "desc": "四步走，每一步都清楚，家长心里有数。",
+    "steps": [
+      {
+        "num": "01",
+        "title": "免费沟通",
+        "desc": "先聊聊孩子的年级、情况和目标，看看适不适合，不强求。"
+      },
+      {
+        "num": "02",
+        "title": "找到卡点",
+        "desc": "通过简单的交流，弄清孩子到底卡在词汇、语法、阅读还是开口。"
+      },
+      {
+        "num": "03",
+        "title": "定制计划",
+        "desc": "按孩子节奏安排课程：口语突破、校内同步、考前冲刺，各有侧重。"
+      },
+      {
+        "num": "04",
+        "title": "持续反馈",
+        "desc": "课后和家长同步进展，随时调整方向，让每一节课都有意义。"
+      }
+    ]
   }
 }
