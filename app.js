@@ -34,6 +34,10 @@
           <span>${SVG.check}${esc(h.note2)}</span>
           <span>${SVG.check}${esc(h.note3)}</span>
         </div>
+        <div class="hero-audience">
+          <span class="ha-label">适合</span>
+          ${(h.audience||[]).map(x=>`<span class="ha-chip">${esc(x)}</span>`).join('')}
+        </div>
       </div>
       <div class="hero-art">
         <div class="frame"></div>
@@ -103,6 +107,17 @@
           </div>
         </div>
       </div>
+      ${(c.about&&c.about.paragraphs||[]).length?`
+      <div class="method-block reveal">
+        <h3 class="method-title">${esc(c.about.eyebrow||'我怎么教')}</h3>
+        <div class="method-list">
+          ${c.about.paragraphs.map((p,i)=>{
+            const parts=p.split('：');
+            return `<div class="method-row"><span class="method-num">0${i+1}</span><div><h4>${esc(parts[0]||'')}</h4><p>${esc(parts[1]||p)}</p></div></div>`;
+          }).join('')}
+        </div>
+        <div class="method-badges">${(c.about.badges||[]).map(b=>`<span>${esc(b)}</span>`).join('')}</div>
+      </div>`:''}
       <div class="statement-grid reveal">
         ${(c.stats||[]).map(s=>`<div><div class="stat-value">${esc(s.value)}</div><div class="stat-label">${esc(s.label)}</div></div>`).join('')}
       </div>`;
@@ -206,8 +221,11 @@
         ${(c.courses||[]).map(x=>`
           <div class="course-row reveal">
             <div class="course-num">${esc(x.num)}</div>
-            <h3>${esc(x.title)}</h3>
-            <p>${esc(x.desc)}</p>
+            <div class="course-main">
+              <h3>${esc(x.title)}</h3>
+              <p>${esc(x.desc)}</p>
+              <div class="course-points">${esc(x.points||'')}</div>
+            </div>
             <span class="course-go">${SVG.arrow}</span>
           </div>`).join('')}
       </div>`;
