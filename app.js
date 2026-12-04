@@ -22,12 +22,12 @@
     document.getElementById('brandCn').textContent=c.brand.cn;
 
     document.getElementById('hero').innerHTML=`
-      <div>
+        <span class="eyebrow-line">嘉祥 · 英语一对一辅导</span>
         <h1>${inlineEm(h.titleLine1)}<br>${inlineEm(h.titleLine2)}</h1>
         <p class="lede">${esc(h.lede)}</p>
         <div class="hero-actions">
           <a href="consult.html" class="btn btn-primary">${esc(h.primaryCta)} ${SVG.arrow}</a>
-          <a href="#faculty" class="btn btn-quiet">${esc(h.secondaryCta)}</a>
+          <a href="#modes" class="btn btn-quiet">${esc(h.secondaryCta)}</a>
         </div>
         <div class="hero-note">
           <span>${SVG.check}${esc(h.note1)}</span>
@@ -37,14 +37,7 @@
         <div class="hero-audience">
           <span class="ha-label">适合</span>
           ${(h.audience||[]).map(x=>`<span class="ha-chip">${esc(x)}</span>`).join('')}
-        </div>
-      </div>
-      <div class="hero-art">
-        <div class="frame"></div>
-        <div class="photo"><img src="hero-online.webp" alt="在线英语学习场景"></div>
-        <div class="badge-float"><b>1:1</b><small>专属辅导</small></div>
-        <div class="caption"><span class="dot"></span><span><b>真实场景，真实提升</b><small>线上线下均可 · 小学到高中</small></span></div>
-      </div>`;
+        </div>`;
 
     document.getElementById('modesBody').innerHTML=`
       <div class="section-top reveal">
@@ -215,16 +208,54 @@
         </div>`;
     }
 
+    // method tabs (clickable)
+    if(c.methodTabs){
+      const mt=c.methodTabs;
+      document.getElementById('methodTabBody').innerHTML=`
+        <div class="sec-head reveal"><h2 class="sec-title">${esc(mt.title)}</h2><p class="sec-desc">${esc(mt.desc)}</p></div>
+        <div class="mt-layout reveal">
+          <div class="mt-tabs" role="tablist">
+            ${(mt.tabs||[]).map((t,i)=>`<button class="mt-tab${i===0?' active':''}" data-mt="${i}" role="tab"><span class="mt-tab-num">0${i+1}</span><span>${esc(t.label)}</span></button>`).join('')}
+          </div>
+          <div class="mt-panels">
+            ${(mt.tabs||[]).map((t,i)=>`
+              <div class="mt-panel${i===0?' active':''}" data-mtpanel="${i}">
+                <h3>${esc(t.title)}</h3>
+                <p>${esc(t.desc)}</p>
+                <ul>${(t.points||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    // FAQ accordion
+    if(c.faq){
+      document.getElementById('faqBody').innerHTML=`
+        <div class="sec-head reveal"><h2 class="sec-title">${esc(c.faq.title)}</h2><p class="sec-desc">${esc(c.faq.desc)}</p></div>
+        <div class="faq-list reveal">
+          ${(c.faq.items||[]).map((f,i)=>`
+            <div class="faq-item${i===0?' open':''}">
+              <button class="faq-q" aria-expanded="${i===0}">
+                <span class="faq-num">0${i+1}</span>
+                <span class="faq-text">${esc(f.q)}</span>
+                <span class="faq-icon"></span>
+              </button>
+              <div class="faq-a"><div><p>${esc(f.a)}</p></div></div>
+            </div>`).join('')}
+        </div>`;
+    }
+
     document.getElementById('coursesBody').innerHTML=`
       <div class="section-top reveal"><h2 class="sec-title">${esc(c.coursesTitle)}</h2></div>
       <div class="course-list">
         ${(c.courses||[]).map(x=>`
-          <div class="course-row reveal">
+          <div class="course-row reveal${(x.outline||[]).length?' expandable':''}">
             <div class="course-num">${esc(x.num)}</div>
             <div class="course-main">
               <h3>${esc(x.title)}</h3>
               <p>${esc(x.desc)}</p>
               <div class="course-points">${esc(x.points||'')}</div>
+              ${(x.outline||[]).length?`<div class="course-outline"><ul>${x.outline.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>`:''}
             </div>
             <span class="course-go">${SVG.arrow}</span>
           </div>`).join('')}
@@ -281,7 +312,7 @@
       <div class="footer-note">${esc(c.footer.note)}</div>`;
 
     setupReveal();setupNav();setupTeacherNav();setupLightbox();setupTeacherModal(c);
-    setupQuotes();setupScrollEffects();
+    setupQuotes();setupScrollEffects();setupMethodTabs();setupFaq();setupCourseExpand();
   }
 
   function setupReveal(){
@@ -460,6 +491,35 @@
         });
       },{passive:true});
     }
+  }
+
+  function setupMethodTabs(){
+    const wrap=document.querySelector('.mt-layout');if(!wrap)return;
+    const tabs=[...wrap.querySelectorAll('.mt-tab')];
+    const panels=[...wrap.querySelectorAll('.mt-panel')];
+    tabs.forEach((t,i)=>t.addEventListener('click',()=>{
+      tabs.forEach((x,k)=>x.classList.toggle('active',k===i));
+      panels.forEach((p,k)=>p.classList.toggle('active',k===i));
+    }));
+  }
+  function setupFaq(){
+    const items=[...document.querySelectorAll('.faq-item')];
+    items.forEach(item=>{
+      item.querySelector('.faq-q').addEventListener('click',()=>{
+        const willOpen=!item.classList.contains('open');
+        items.forEach(x=>{x.classList.remove('open');x.querySelector('.faq-q').setAttribute('aria-expanded','false');});
+        if(willOpen){item.classList.add('open');item.querySelector('.faq-q').setAttribute('aria-expanded','true');}
+      });
+    });
+  }
+  function setupCourseExpand(){
+    document.querySelectorAll('.course-row.expandable').forEach(row=>{
+      row.style.cursor='pointer';
+      const toggle=()=>row.classList.toggle('expanded');
+      row.addEventListener('click',toggle);
+      row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+      row.tabIndex=0;
+    });
   }
 
   fetch('content.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(render)
