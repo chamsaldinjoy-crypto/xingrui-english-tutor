@@ -70,18 +70,23 @@
       ]
     },
     {
-      "badge": "外教 · 口语",
-      "name": "Emma",
-      "cn": "外教老师",
-      "role": "Oral English",
-      "photo": "",
-      "detail": "地道发音与语感，带你开口说。轻松的对话场景，让学过的知识真正用起来。",
+      "badge": "外教 · 巴基斯坦",
+      "name": "Java",
+      "cn": "Sharifov Javohir",
+      "role": "IELTS 7.0 · HSK 5",
+      "photo": "java.webp",
+      "detail": "来自巴基斯坦的 Java（Sharifov Javohir），雅思 7.0、中文 HSK 五级，中英文都能流畅沟通。性格开朗亲和，擅长用轻松的对话让孩子放下紧张、自然开口。多次参加比赛并获奖，发音地道、表达鲜活，让孩子学到的不只是课本上的英语。",
       "tags": [
+        "雅思 7.0",
+        "HSK 五级",
         "口语陪练",
-        "发音纠正",
-        "场景对话"
+        "比赛获奖",
+        "亲和开朗"
       ],
-      "certificates": []
+      "certificates": [
+        "java-cert1.webp",
+        "java-cert2.webp"
+      ]
     },
     {
       "badge": "国内教师",
