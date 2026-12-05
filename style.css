@@ -28,11 +28,13 @@ button{font-family:inherit;cursor:pointer}
   padding:96px 0 72px;overflow:hidden;color:#fff;
 }
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:hidden}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.06)}
+.hero-bg .hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transform:scale(1.06);transition:opacity 1.5s ease,transform 8s ease;will-change:opacity,transform}
+.hero-bg .hero-slide.active{opacity:1;transform:scale(1)}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,14,12,.94) 0%,rgba(8,14,12,.78) 38%,rgba(8,14,12,.28) 72%,rgba(8,14,12,.45) 100%)}
 /* depth-of-field layer: soft blurred duplicate at edges */
 .hero-depth{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 70% at 28% 50%,transparent 30%,rgba(8,14,12,.55) 100%);pointer-events:none}
-.hero-inner{position:relative;z-index:2;max-width:680px;width:100%}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;z-index:2;background:linear-gradient(to bottom,transparent,var(--bg-sand));pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:680px}
 .hero .eyebrow-line{display:inline-flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85);font-weight:600;margin-bottom:var(--s-6)}
 .hero .eyebrow-line::before{content:"";width:36px;height:1px;background:var(--accent,#e8c77a)}
 .hero h1{font-family:var(--font-serif);font-size:clamp(48px,6.6vw,88px);line-height:1.12;letter-spacing:-.04em;font-weight:600;max-width:none;white-space:normal;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.3)}
@@ -52,15 +54,24 @@ button{font-family:inherit;cursor:pointer}
 .ha-chip{font-size:var(--t-sm);color:rgba(255,255,255,.9);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:999px;backdrop-filter:blur(6px)}
 .hero-note svg{width:16px;height:16px;stroke:var(--accent,#e8c77a);fill:none;stroke-width:1.8}
 
-.scroll-cue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.hero-dots{position:absolute;left:5%;bottom:76px;z-index:3;display:flex;gap:8px;align-items:center}
+.hero-dots button{width:22px;height:3px;padding:0;border:none;border-radius:2px;background:rgba(255,255,255,.35);cursor:pointer;transition:background .4s,width .4s}
+.hero-dots button.on{background:var(--accent,#e8c77a);width:42px}
+.scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .scroll-cue i{width:1px;height:44px;background:linear-gradient(var(--accent,#e8c77a),transparent);animation:cueDrop 2.2s ease-in-out infinite}
 @keyframes cueDrop{0%,100%{opacity:.35;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
-.hero-stats{position:absolute;right:5%;bottom:56px;z-index:3;display:flex;gap:44px}
+.hero-stats{position:absolute;right:5%;bottom:72px;z-index:3;display:flex;gap:44px}
 .hero-stats .hs-val{font-family:var(--font-serif);font-size:36px;color:var(--accent,#e8c77a);letter-spacing:-.03em}
 .hero-stats .hs-lab{font-size:12px;color:rgba(255,255,255,.7);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
 
 /* ============ section rhythm ============ */
 section{padding:104px 0;position:relative}
+.chapter{display:flex;align-items:center;gap:14px;margin-top:-16px;margin-bottom:30px}
+.ch-num{font-family:var(--font-serif);font-size:14px;font-weight:600;color:var(--primary);letter-spacing:.06em}
+.ch-line{width:30px;height:1px;background:var(--line-strong)}
+.ch-name{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted)}
+#quotes .chapter .ch-num,#quotes .chapter .ch-name{color:rgba(255,255,255,.7)}
+#quotes .chapter .ch-line{background:rgba(255,255,255,.35)}
 section.alt{background:var(--bg-sand)}
 .sec-title{font-family:var(--font-serif);font-size:clamp(34px,4.6vw,58px);line-height:1.18;letter-spacing:-.03em;font-weight:600;max-width:16ch}
 .sec-desc{margin-top:var(--s-4);font-size:var(--t-lg);color:var(--text-secondary);max-width:52ch;line-height:1.8}

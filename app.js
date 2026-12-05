@@ -312,7 +312,7 @@
       <div class="footer-note">${esc(c.footer.note)}</div>`;
 
     setupReveal();setupNav();setupTeacherNav();setupLightbox();setupTeacherModal(c);
-    setupQuotes();setupScrollEffects();setupMethodTabs();setupFaq();setupCourseExpand();
+    setupHeroSlides();setupQuotes();setupScrollEffects();setupMethodTabs();setupFaq();setupCourseExpand();
   }
 
   function setupReveal(){
@@ -520,6 +520,31 @@
       row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
       row.tabIndex=0;
     });
+  }
+
+  function setupHeroSlides(){
+    const slides=[...document.querySelectorAll('.hero-slide')];
+    const box=document.getElementById('heroDots');
+    if(!slides.length||!box)return;
+    slides.forEach((_,i)=>{
+      const b=document.createElement('button');
+      b.type='button';b.setAttribute('aria-label',`切换首屏图片 ${i+1}`);
+      b.addEventListener('click',()=>go(i,true));
+      box.appendChild(b);
+    });
+    const dots=[...box.querySelectorAll('button')];
+    let cur=0,timer=null;
+    const go=(i,manual)=>{
+      cur=(i+slides.length)%slides.length;
+      slides.forEach((el,j)=>el.classList.toggle('active',j===cur));
+      dots.forEach((el,j)=>el.classList.toggle('on',j===cur));
+      if(manual)restart();
+    };
+    const restart=()=>{clearInterval(timer);timer=setInterval(()=>go(cur+1),5200);};
+    go(0);restart();
+    const hero=document.querySelector('.hero');
+    hero.addEventListener('mouseenter',()=>clearInterval(timer));
+    hero.addEventListener('mouseleave',restart);
   }
 
   fetch('content.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(render)
