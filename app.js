@@ -22,7 +22,7 @@
     document.getElementById('brandCn').textContent=c.brand.cn;
 
     document.getElementById('hero').innerHTML=`
-        <span class="eyebrow-line">嘉祥 · 英语一对一辅导</span>
+        <span class="eyebrow-line">${esc(h.eyebrow||'英语一对一辅导')}</span>
         <h1>${inlineEm(h.titleLine1)}<br>${inlineEm(h.titleLine2)}</h1>
         <p class="lede">${esc(h.lede)}</p>
         <div class="hero-actions">
@@ -123,21 +123,25 @@
           <h2 class="sec-title">${esc(cr.title)}</h2>
           <p class="sec-desc">${esc(cr.desc)}</p>
         </div>
-        <div class="cred-grid reveal">
-          ${(cr.items||[]).map(x=>`
-            <div class="cred-item">
-              <div class="cred-label">${esc(x.label)}</div>
-              <div class="cred-value">${esc(x.value)}</div>
-              ${x.year?`<span class="cred-year">${esc(x.year)}</span>`:''}
-            </div>`).join('')}
-        </div>
-        <h3 class="cred-gallery-title reveal">${esc(cr.galleryTitle)}</h3>
-        <div class="cred-gallery reveal">
+        <h3 class="cred-gallery-title reveal">${esc(cr.galleryTitle)} <span class="cred-hint">← 左右滑动浏览 · 点击看大图 →</span></h3>
+        <div class="cred-gallery reveal" id="credRail">
+          <div class="cred-shot ielts-card" data-cap="Java · 雅思 IELTS 7.0 实力认证">
+            <div class="ielts-inner">
+              <span class="ielts-tag">IELTS</span>
+              <div class="ielts-score">7.0</div>
+              <div class="ielts-name">Java · Sharifov Javohir</div>
+              <div class="ielts-desc">雅思成绩 · 流利英文沟通</div>
+            </div>
+          </div>
           ${(cr.gallery||[]).map(x=>`
             <div class="cred-shot" data-src="${esc(x.src)}" data-cap="${esc(x.caption)}">
               <img src="${esc(x.src)}" alt="${esc(x.caption)}" loading="lazy">
               <span>${esc(x.caption)}</span>
             </div>`).join('')}
+        </div>
+        <div class="cred-controls">
+          <button type="button" id="credPrev" aria-label="上一张">←</button>
+          <button type="button" id="credNext" aria-label="下一张">→</button>
         </div>
         <p class="cred-philosophy reveal">${esc(cr.philosophy)}</p>`;
     }
@@ -294,6 +298,14 @@
           <div class="field"><label>上课方式</label><select name="上课方式"><option value="">请选择</option><option>线上授课</option><option>线下上门</option><option>都可以</option></select></div>
           <div class="field"><label>心仪的老师</label><select name="心仪老师"><option value="">暂未决定</option>${(c.teachers||[]).map(t=>`<option>${esc(t.name)} · ${esc(t.cn)}</option>`).join('')}</select></div>
         </div>
+        <div class="field"><label>所在地区（线下上门用）</label>
+          <div class="location-row" id="locRow">
+            <select id="locProvince" aria-label="省份"><option value="">省份</option></select>
+            <select id="locCity" aria-label="城市" disabled><option value="">城市</option></select>
+            <select id="locDistrict" aria-label="区县" disabled><option value="">区县</option></select>
+            <input type="hidden" name="所在地区" id="locFull" value="">
+          </div>
+        </div>
         <div class="field"><label>孩子现在的情况 / 想达成的目标</label><textarea name="补充说明" maxlength="800" placeholder="比如：目前成绩、薄弱的地方、希望达到什么目标、方便的上课时间……"></textarea></div>
         <p class="form-note">${esc(ct.formNote)}</p>
         <button type="submit" class="btn btn-primary" style="width:100%">发送咨询 ${SVG.arrow}</button>
@@ -312,7 +324,7 @@
       <div class="footer-note">${esc(c.footer.note)}</div>`;
 
     setupReveal();setupNav();setupTeacherNav();setupLightbox();setupTeacherModal(c);
-    setupHeroSlides();setupQuotes();setupScrollEffects();setupMethodTabs();setupFaq();setupCourseExpand();
+    setupHeroSlides();setupQuotes();setupScrollEffects();setupMethodTabs();setupFaq();setupCourseExpand();setupLocation();
   }
 
   function setupReveal(){
@@ -321,6 +333,45 @@
     const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.1});
     els.forEach(e=>io.observe(e));
   }
+  function setupLocation(){
+    const data=window.CHINA_REGIONS||{};
+    const prov=document.getElementById('locProvince');
+    const city=document.getElementById('locCity');
+    const dist=document.getElementById('locDistrict');
+    const full=document.getElementById('locFull');
+    if(!prov||!city||!dist||!full)return;
+    const fill=(el,items,ph)=>{
+      el.innerHTML=`<option value="">${ph}</option>`+items.map(x=>`<option value="${x}">${x}</option>`).join('');
+      el.disabled=items.length===0;
+    };
+    fill(prov,Object.keys(data),'省份');
+    const sync=()=>{full.value=[prov.value,city.value,dist.value].filter(Boolean).join(' / ');};
+    prov.onchange=()=>{
+      fill(city,Object.keys(data[prov.value]||{}),'城市');
+      fill(dist,[],'区县');
+      sync();
+    };
+    city.onchange=()=>{
+      fill(dist,(data[prov.value]||{})[city.value]||[],'区县');
+      sync();
+    };
+    dist.onchange=sync;
+    // 独立咨询页的级联（前缀不同）
+    setupLocationFor('cProvince','cCity','cDistrict','cLocation');
+  }
+
+  function setupLocationFor(pId,cId,dId,fId){
+    const data=window.CHINA_REGIONS||{};
+    const prov=document.getElementById(pId),city=document.getElementById(cId),dist=document.getElementById(dId),full=document.getElementById(fId);
+    if(!prov||!city||!dist||!full)return;
+    const fill=(el,items,ph)=>{el.innerHTML=`<option value="">${ph}</option>`+items.map(x=>`<option value="${x}">${x}</option>`).join('');el.disabled=items.length===0;};
+    fill(prov,Object.keys(data),'省份');
+    const sync=()=>{full.value=[prov.value,city.value,dist.value].filter(Boolean).join(' / ');};
+    prov.onchange=()=>{fill(city,Object.keys(data[prov.value]||{}),'城市');fill(dist,[],'区县');sync();};
+    city.onchange=()=>{fill(dist,(data[prov.value]||{})[city.value]||[],'区县');sync();};
+    dist.onchange=sync;
+  }
+
   function setupNav(){
     const nav=document.getElementById('nav');
     const onScroll=()=>nav.classList.toggle('scrolled',window.scrollY>30);
@@ -389,9 +440,17 @@
       box.querySelector('.lb-cap').textContent=cap||'';
       box.classList.add('open');
     };
-    document.querySelectorAll('.cred-shot').forEach(el=>{
+    document.querySelectorAll('.cred-shot[data-src]').forEach(el=>{
       el.onclick=()=>window.openLightbox(el.getAttribute('data-src'),el.getAttribute('data-cap'));
     });
+    const rail=document.getElementById('credRail');
+    const prev=document.getElementById('credPrev');
+    const next=document.getElementById('credNext');
+    if(rail&&prev&&next){
+      const step=()=>316;
+      next.onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+      prev.onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
+    }
   }
 
   function setupTeacherModal(c){

@@ -66,7 +66,14 @@
       </div>
       <div class="form-row">
         <div class="field"><label>方便的上课时间</label><input name="方便时间" maxlength="80" placeholder="如：周末下午、工作日晚间"></div>
-        <div class="field"><label>所在位置（线下上门用）</label><input name="所在位置" maxlength="80" placeholder="如：嘉祥县XX小区"></div>
+        <div class="field"><label>所在地区（线下上门用）</label>
+          <div class="location-row">
+            <select id="cProvince" aria-label="省份"><option value="">省份</option></select>
+            <select id="cCity" aria-label="城市" disabled><option value="">城市</option></select>
+            <select id="cDistrict" aria-label="区县" disabled><option value="">区县</option></select>
+            <input type="hidden" name="所在地区" id="cLocation" value="">
+          </div>
+        </div>
       </div>
 
       <div class="section-label">补充说明</div>
@@ -81,14 +88,26 @@
 
 <footer class="footer"><div class="container">
   <div class="footer-brand">Joy Jia English <em>·</em> 兴睿英语</div>
-  <div class="footer-note">小学 / 初中 / 高中英语 · 线上一对一 · 线下上门 · 嘉祥县</div>
+  <div class="footer-note">小学 / 初中 / 高中英语 · 线上一对一 · 线下上门</div>
 </div></footer>
 
+<script src="locations.js"></script>
 <script>
 (function(){
   var nav=document.getElementById('nav');
-  var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>30);};
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>30);};
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();}
+  // 省市级联
+  var data=window.CHINA_REGIONS||{};
+  var prov=document.getElementById('cProvince'),city=document.getElementById('cCity'),dist=document.getElementById('cDistrict'),full=document.getElementById('cLocation');
+  if(prov&&city&&dist&&full){
+    var fill=function(el,items,ph){el.innerHTML='<option value="">'+ph+'</option>'+items.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join('');el.disabled=items.length===0;};
+    var sync=function(){full.value=[prov.value,city.value,dist.value].filter(Boolean).join(' / ');};
+    fill(prov,Object.keys(data),'省份');
+    prov.onchange=function(){fill(city,Object.keys(data[prov.value]||{}),'城市');fill(dist,[],'区县');sync();};
+    city.onchange=function(){fill(dist,(data[prov.value]||{})[city.value]||[],'区县');sync();};
+    dist.onchange=sync;
+  }
 })();
 </script>
 </body>
